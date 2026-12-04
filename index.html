@@ -904,4 +904,323 @@
                 resultsBox.classList.add('hidden');
             }
         }
-// ... existing code ... -->
+
+        // =============================================================
+        // 2. TOAST NOTIFICATION BANNER
+        // =============================================================
+        let toastTimeout = null;
+        function showToast(message) {
+            const banner = document.getElementById('toastBanner');
+            if (!banner) return;
+            banner.textContent = message;
+            banner.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3200);
+        }
+
+        // =============================================================
+        // 3. FLOATING EVIDENCE INSPECTOR (WRITTEN REPORT)
+        // =============================================================
+        const evidenceBank = {
+            tfr: {
+                tag: 'SOURCE #01',
+                title: 'Selangor Total Fertility Rate: 1.5 Births',
+                body: 'Selangor\'s TFR has fallen below the 2.1 replacement threshold for over a decade, driven by rapid urbanization in Petaling, Klang, and Hulu Langat.',
+                citation: 'DOSM Vital Statistics (Est. 2026)'
+            },
+            housing: {
+                tag: 'SOURCE #02',
+                title: 'Median Starter Housing: RM520,000',
+                body: 'Transit-oriented apartments in Subang Jaya, Puchong, and Setia Alam average RM520,000 for 750–850 sq ft 2-bedroom layouts, limiting physical space for larger families.',
+                citation: 'NAPIC Selangor Property Report'
+            },
+            childcare: {
+                tag: 'SOURCE #03',
+                title: 'Infant Care & Housing Load: 38% of Income',
+                body: 'Survey of 35 registered taska centers across Petaling, Klang, and Hulu Langat shows infant care fees averaging RM1,100–RM1,650/month alongside starter mortgages.',
+                citation: 'The Student Wire Field Audit (2026)'
+            },
+            age: {
+                tag: 'SOURCE #04',
+                title: 'Median First-Birth Age: 29.4 Years',
+                body: 'Higher tertiary enrollment and entry-level wage pressures across Klang Valley have shifted first marriage and childbirth outward by nearly 3 years over two decades.',
+                citation: 'LPPKN Family & Population Brief'
+            },
+            districts: {
+                tag: 'SOURCE #05',
+                title: 'District Gap: Petaling (1.38) vs. Sabak Bernam (2.0)',
+                body: 'Commercial urban districts record the steepest fertility declines, whereas agricultural and coastal districts maintain higher household sizes.',
+                citation: 'Selangor District Demographic Comparison'
+            }
+        };
+
+        function inspectEvidence(key) {
+            const item = evidenceBank[key];
+            if (!item) return;
+            document.getElementById('evidenceTagLabel').textContent = item.tag;
+            document.getElementById('evidenceTitle').textContent = item.title;
+            document.getElementById('evidenceBody').innerHTML = item.body;
+            document.getElementById('evidenceCitation').textContent = item.citation;
+
+            const box = document.getElementById('evidenceInspector');
+            if (box) {
+                box.classList.add('ring-2', 'ring-[#d9778b]');
+                setTimeout(() => box.classList.remove('ring-2', 'ring-[#d9778b]'), 750);
+            }
+        }
+
+        // =============================================================
+        // 4. FRONT-PAGE BRIEF READER MODAL
+        // =============================================================
+        const briefsData = {
+            'brief-1': {
+                kicker: 'SHAH ALAM FIELD DISPATCH',
+                title: 'Voice from Section 7: "One Child Is All We Can Afford"',
+                meta: 'By Aina Sofea • Shah Alam, Selangor • Est. 2026',
+                paragraphs: [
+                    'In a 820-square-foot apartment overlooking Shah Alam\'s Section 7 commercial hub, 31-year-old engineer Amirul and his wife Nadiah keep a laminated spreadsheet taped to their refrigerator.',
+                    'Between their RM1,950 monthly housing installment, two highway-commute car loans, and RM1,350 for licensed infant care, their combined RM7,600 household take-home pay leaves a razor-thin emergency buffer.',
+                    '"We come from families of four and five siblings," Nadiah told The Student Wire. "Stopping at one child wasn\'t about lifestyle preference—it was simple arithmetic."'
+                ]
+            },
+            'brief-2': {
+                kicker: 'CHILDCARE INFRASTRUCTURE',
+                title: 'The Taska Deficit Across Petaling & Klang Districts',
+                meta: 'By Marcus Tan • Petaling Jaya & Klang • Est. 2026',
+                paragraphs: [
+                    'While Selangor leads Malaysia in industrial and service-sector job creation, licensed infant care capacity for children under two years old has struggled to keep pace with new high-rise townships.',
+                    'Our student reporting team contacted 35 registered taska operators across Petaling and Klang: 24 reported immediate waitlists of four to nine months for infant slots, citing strict caregiver-to-infant ratios and rising rental overhead.'
+                ]
+            },
+            'brief-3': {
+                kicker: 'DEMOGRAPHIC INTERVIEW',
+                title: 'Prof. Noraini Hashim: Malaysia\'s Replacement Threshold',
+                meta: 'By Nurul Izzah • Bangi & Shah Alam • Est. 2026',
+                paragraphs: [
+                    'A Total Fertility Rate of 2.1 children per woman is considered the demographic replacement level needed for a population to replace itself from one generation to the next without inward migration.',
+                    '"Selangor still looks young today because graduates migrate here from every state," explains demographer Prof. Noraini Hashim. "Once that inward migration slows, Selangor\'s low birth rate will accelerate aging faster than any other state."'
+                ]
+            },
+            'brief-4': {
+                kicker: 'INVESTIGATION METHODOLOGY',
+                title: 'How We Investigated: DOSM Census & 120 Interviews',
+                meta: 'The Student Wire Investigative Desk • Est. 2026',
+                paragraphs: [
+                    'Over four months, twelve student journalists analyzed Department of Statistics Malaysia (DOSM) vital statistics, NAPIC Selangor residential transaction reports, and childcare fee schedules across all nine Selangor administrative districts.',
+                    'Alongside quantitative datasets, our reporters conducted 120 structured interviews with young married couples, expectant parents, O&G clinicians, and early childhood educators.'
+                ]
+            },
+            'right-1': {
+                kicker: 'URBAN TRENDS',
+                title: 'Later Marriages, Smaller Households in Klang Valley',
+                meta: 'By Daniel Lim • Subang Jaya & Petaling Jaya • Est. 2026',
+                paragraphs: [
+                    'Entry-level graduate salaries in the Klang Valley have grown modestly compared to urban rents and transport costs, prompting young adults to delay marriage until their late twenties or early thirties.',
+                    'Clinicians note that starting families closer to age 30 naturally narrows the window for second or third pregnancies.'
+                ]
+            },
+            'right-2': {
+                kicker: 'HEALTHCARE DESK',
+                title: 'Inside Selangor\'s Maternity Wards: Shifting Delivery Numbers',
+                meta: 'By Priya Nair • Klang Valley Healthcare Desk • Est. 2026',
+                paragraphs: [
+                    'Obstetricians across both public specialist hospitals and private medical centers in Selangor report a noticeable shift toward first-time births among women aged 29 to 35, accompanied by fewer third- and fourth-parity deliveries.'
+                ]
+            }
+        };
+
+        function openArticle(briefId) {
+            const data = briefsData[briefId];
+            if (!data) return;
+            document.getElementById('modalKicker').textContent = data.kicker;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalMeta').textContent = data.meta;
+            document.getElementById('modalBody').innerHTML = data.paragraphs.map(p => `<p>${p}</p>`).join('');
+            document.getElementById('articleModal').classList.remove('hidden');
+        }
+
+        function closeArticleModal() {
+            document.getElementById('articleModal').classList.add('hidden');
+        }
+
+        // =============================================================
+        // 5. VIDEO EPISODES THEATER
+        // =============================================================
+        const episodesData = [
+            {
+                badge: 'EPISODE 01 • 08:42',
+                location: 'FILMED IN SHAH ALAM & SUBANG JAYA',
+                title: 'Ep. 01: The Cost of Raising One Child in Selangor',
+                synopsis: 'We follow three young couples across Shah Alam and Subang Jaya as they break down their monthly payslips—revealing how housing loans, highway tolls, and RM1,400 infant care leave little room for a second child.',
+                crew: 'Aina Sofea & Marcus Tan',
+                poster: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1100&q=85'
+            },
+            {
+                badge: 'EPISODE 02 • 07:15',
+                location: 'FILMED IN PETALING JAYA & KLANG',
+                title: 'Ep. 02: Inside Petaling\'s 6-Month Taska Waitlists',
+                synopsis: 'Expectant mothers tour registered childcare centers across Petaling and Klang, uncovering why infant slots fill up months before delivery.',
+                crew: 'Nurul Izzah & Daniel Lim',
+                poster: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1100&q=85'
+            },
+            {
+                badge: 'EPISODE 03 • 09:20',
+                location: 'FILMED ALONG THE FEDERAL HIGHWAY CORRIDOR',
+                title: 'Ep. 03: Commutes, Career & The Motherhood Penalty',
+                synopsis: 'Working mothers in manufacturing, banking, and retail share how four-hour daily commutes and rigid shift rosters shape decisions on expanding their families.',
+                crew: 'Priya Nair & Aina Sofea',
+                poster: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1100&q=85'
+            },
+            {
+                badge: 'EPISODE 04 • 10:05',
+                location: 'FILMED IN BANGI, KAJANG & SABAK BERNAM',
+                title: 'Ep. 04: Selangor 2040: Preparing for an Aged State',
+                synopsis: 'Economists and urban planners map out what Selangor\'s classrooms, workforce, and eldercare system will look like by 2040 if birth rates remain at 1.5.',
+                crew: 'The Student Wire Documentary Unit',
+                poster: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1100&q=85'
+            }
+        ];
+
+        let simPlayTimer = null;
+        function selectEpisode(index) {
+            const ep = episodesData[index];
+            if (!ep) return;
+            clearInterval(simPlayTimer);
+            document.getElementById('episodeBadge').textContent = ep.badge;
+            document.getElementById('episodeLocation').textContent = ep.location;
+            document.getElementById('episodeTitle').textContent = ep.title;
+            document.getElementById('episodeSynopsis').textContent = ep.synopsis;
+            document.getElementById('episodeCrew').textContent = ep.crew;
+            document.getElementById('episodePoster').src = ep.poster;
+            document.getElementById('episodeProgressBar').style.width = '0%';
+            document.getElementById('playerStatusText').textContent = 'Click to Screen Dispatch Preview';
+
+            document.querySelectorAll('.ep-card').forEach((card, i) => {
+                if (i === index) {
+                    card.classList.add('border-2', 'border-[#3b6e8c]', 'dark:border-[#82b8d9]', 'bg-[#3b6e8c]/[0.04]');
+                    card.classList.remove('border', 'border-gray-300', 'dark:border-neutral-700');
+                } else {
+                    card.classList.remove('border-2', 'border-[#3b6e8c]', 'dark:border-[#82b8d9]', 'bg-[#3b6e8c]/[0.04]');
+                    card.classList.add('border', 'border-gray-300', 'dark:border-neutral-700');
+                }
+            });
+        }
+
+        function togglePlaySimulation() {
+            const bar = document.getElementById('episodeProgressBar');
+            const status = document.getElementById('playerStatusText');
+            if (!bar || !status) return;
+            clearInterval(simPlayTimer);
+            let pct = 0;
+            status.textContent = 'Screening Dispatch Preview...';
+            simPlayTimer = setInterval(() => {
+                pct += 5;
+                bar.style.width = pct + '%';
+                if (pct >= 100) {
+                    clearInterval(simPlayTimer);
+                    status.textContent = 'Preview Complete • Ready to Replay';
+                }
+            }, 300);
+        }
+
+        // =============================================================
+        // 6. INTERACTIVE DATA LAB (BUDGET SIMULATOR + 9 DISTRICTS)
+        // =============================================================
+        let simChildren = 1;
+        function setSimChildren(count) {
+            simChildren = count;
+            document.querySelectorAll('.sim-child-btn').forEach((btn, idx) => {
+                if (idx === count) {
+                    btn.classList.add('border-[#3b6e8c]', 'bg-[#3b6e8c]', 'text-white');
+                    btn.classList.remove('border-gray-300', 'dark:border-neutral-700');
+                } else {
+                    btn.classList.remove('border-[#3b6e8c]', 'bg-[#3b6e8c]', 'text-white');
+                    btn.classList.add('border-gray-300', 'dark:border-neutral-700');
+                }
+            });
+            updateBudgetSimulator();
+        }
+
+        function updateBudgetSimulator() {
+            const income = parseInt(document.getElementById('incomeSlider').value, 10);
+            const zone = document.getElementById('zoneSelect').value;
+            document.getElementById('incomeDisplay').textContent = 'RM ' + income.toLocaleString();
+
+            const zoneCosts = {
+                urban: { housing: 2200, perChild: 1550, living: 2500 },
+                mid: { housing: 1950, perChild: 1450, living: 2400 },
+                outer: { housing: 1250, perChild: 900, living: 1900 }
+            };
+            const z = zoneCosts[zone] || zoneCosts.urban;
+            const childTotal = simChildren * z.perChild;
+            const totalExpense = z.housing + childTotal + z.living;
+            const buffer = income - totalExpense;
+            const loadPct = Math.min(100, Math.max(5, Math.round((totalExpense / income) * 100)));
+            const bufferPct = Math.max(0, Math.round((buffer / income) * 100));
+
+            document.getElementById('simHousingCost').textContent = 'RM ' + z.housing.toLocaleString();
+            document.getElementById('simChildCost').textContent = 'RM ' + childTotal.toLocaleString();
+            document.getElementById('simLivingCost').textContent = 'RM ' + z.living.toLocaleString();
+            document.getElementById('simBuffer').textContent = (buffer >= 0 ? 'RM ' + buffer.toLocaleString() : '-RM ' + Math.abs(buffer).toLocaleString()) + ` (${bufferPct}%)`;
+            document.getElementById('simLoadBar').style.width = loadPct + '%';
+
+            const verdict = document.getElementById('simVerdict');
+            if (buffer < 0) {
+                verdict.textContent = `Deficit alert: Fixed costs exceed monthly income by RM ${Math.abs(buffer).toLocaleString()}, making additional children financially unsustainable.`;
+            } else if (loadPct >= 80) {
+                verdict.textContent = `At ${loadPct}% income commitment, adding another child pushes fixed expenses past sustainable household limits.`;
+            } else {
+                verdict.textContent = `At ${loadPct}% income commitment, this household retains a RM ${buffer.toLocaleString()} monthly buffer for savings and family growth.`;
+            }
+        }
+
+        const selangorDistricts = [
+            { name: 'Petaling District', short: 'Petaling', tfr: '1.38 TFR', taska: 'RM 1,550/mo', home: 'RM 560,000', age: '30.1 yrs', note: 'Selangor\'s densest commercial hub (Petaling Jaya, Subang Jaya, Damansara) records the state\'s lowest fertility rate alongside its highest childcare and housing costs.' },
+            { name: 'Hulu Langat District', short: 'Hulu Langat', tfr: '1.46 TFR', taska: 'RM 1,350/mo', home: 'RM 480,000', age: '29.5 yrs', note: 'Rapidly expanding commuter towns in Kajang, Bangi, and Cheras face heavy highway congestion and rising dual-income childcare reliance.' },
+            { name: 'Klang District', short: 'Klang', tfr: '1.52 TFR', taska: 'RM 1,280/mo', home: 'RM 450,000', age: '29.1 yrs', note: 'Industrial and port logistics workers in Klang cite shift schedules and limited workplace nurseries as primary hurdles to larger families.' },
+            { name: 'Gombak District', short: 'Gombak', tfr: '1.49 TFR', taska: 'RM 1,320/mo', home: 'RM 470,000', age: '29.4 yrs', note: 'Dense northern Klang Valley suburbs see strong graduate inward migration paired with compact apartment living.' },
+            { name: 'Sepang District', short: 'Sepang', tfr: '1.58 TFR', taska: 'RM 1,250/mo', home: 'RM 440,000', age: '28.9 yrs', note: 'New townships around Cyberjaya and Salak Tinggi attract young tech and aviation families, though infrastructure lags behind.' },
+            { name: 'Kuala Langat District', short: 'Kuala Langat', tfr: '1.74 TFR', taska: 'RM 1,050/mo', home: 'RM 360,000', age: '28.2 yrs', note: 'More landed starter homes and extended family networks help keep fertility higher than in the urban core.' },
+            { name: 'Kuala Selangor District', short: 'Kuala Selangor', tfr: '1.82 TFR', taska: 'RM 950/mo', home: 'RM 320,000', age: '27.8 yrs', note: 'Lower housing outlays and stronger community support allow slightly larger household sizes.' },
+            { name: 'Hulu Selangor District', short: 'Hulu Selangor', tfr: '1.86 TFR', taska: 'RM 920/mo', home: 'RM 310,000', age: '27.6 yrs', note: 'Northern corridor communities balance lower living costs against long commutes into central Klang Valley.' },
+            { name: 'Sabak Bernam District', short: 'Sabak Bernam', tfr: '2.01 TFR', taska: 'RM 820/mo', home: 'RM 260,000', age: '27.1 yrs', note: 'Selangor\'s northernmost agricultural district sits closest to the 2.1 replacement threshold, underscoring the urban-rural divide.' }
+        ];
+
+        function selectDistrict(index) {
+            const d = selangorDistricts[index];
+            if (!d) return;
+            document.getElementById('distName').textContent = d.name;
+            document.getElementById('distTfrBadge').textContent = d.tfr;
+            document.getElementById('distTaska').textContent = d.taska;
+            document.getElementById('distHome').textContent = d.home;
+            document.getElementById('distAge').textContent = d.age;
+            document.getElementById('distNote').textContent = d.note;
+
+            document.querySelectorAll('.dist-btn').forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('bg-[#3b6e8c]', 'text-white', 'border-[#3b6e8c]');
+                    btn.classList.remove('border-gray-300', 'dark:border-neutral-700');
+                } else {
+                    btn.classList.remove('bg-[#3b6e8c]', 'text-white', 'border-[#3b6e8c]');
+                    btn.classList.add('border-gray-300', 'dark:border-neutral-700');
+                }
+            });
+        }
+
+        // Initialize interactive components on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const distContainer = document.getElementById('districtButtons');
+            if (distContainer) {
+                distContainer.innerHTML = selangorDistricts.map((d, i) => `
+                    <button type="button" onclick="selectDistrict(${i})" class="dist-btn border ${i === 0 ? 'bg-[#3b6e8c] text-white border-[#3b6e8c]' : 'border-gray-300 dark:border-neutral-700'} py-2 px-2 font-bold uppercase tracking-wider rounded-xs hover:border-[#d9778b] transition truncate">
+                        ${d.short}
+                    </button>
+                `).join('');
+            }
+            updateBudgetSimulator();
+        });
+    </script>
+</body>
+</html>
