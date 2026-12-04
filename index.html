@@ -108,56 +108,44 @@
 
     <!-- Top Utility Bar -->
     <header id="mainHeader" class="max-w-[1220px] mx-auto px-4 sm:px-6">
-        <div class="flex items-center justify-between py-2.5 editorial-border-b text-xs font-sans">
-            <!-- Left: Hamburger & Dark Mode Toggle -->
+        <!-- Row 1: Top Utility Line (Index, Sun Logo, Today Est, Search Investigation & Share Link) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 py-2.5 editorial-border-b text-xs font-sans">
+            <!-- Left: Index, Sun Logo & Today Est -->
             <div class="flex items-center space-x-3">
                 <button id="menuBtn" aria-label="Toggle Search" class="p-1.5 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-sm transition flex items-center space-x-1.5">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                    <span class="hidden sm:inline font-medium tracking-wider uppercase text-[11px]">Index</span>
+                    <span class="font-medium tracking-wider uppercase text-[11px]">Index</span>
                 </button>
                 <button id="themeToggle" aria-label="Toggle Newsprint Theme" class="p-1.5 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-sm transition" title="Toggle Light/Dark Newsprint">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                 </button>
-            </div>
-
-            <!-- Right: Date & Share Story Button -->
-            <div class="flex items-center space-x-3 sm:space-x-4">
-                <span id="currentDate" class="text-[11px] text-gray-600 dark:text-gray-400 font-serif italic hidden xs:inline">Today: Est. 2026</span>
-            <!-- Right: Date -->
-            <div class="flex items-center space-x-3 sm:space-x-4">
+                <span class="text-gray-300 dark:text-neutral-700 hidden sm:inline">|</span>
                 <span id="currentDate" class="text-[11px] text-gray-600 dark:text-gray-400 font-serif italic">Today: Est. 2026</span>
             </div>
-        </div>
 
-        <!-- Masthead Area -->
-        <div class="grid grid-cols-1 md:grid-cols-12 items-center py-6 md:py-8 editorial-border-b gap-4">
-            <!-- Left: Search Icon -->
-            <div class="hidden md:flex md:col-span-3 items-center">
-                <button id="searchToggle" aria-label="Search Archive" class="p-2 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-sm transition flex items-center space-x-2 text-gray-600 dark:text-gray-300">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            <!-- Right: Search Investigation & Share Link -->
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <button id="searchToggle" aria-label="Search Archive" class="px-2.5 py-1 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-sm transition flex items-center space-x-1.5 text-gray-700 dark:text-gray-300">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     <span class="font-sans text-[11px] uppercase tracking-wider">Search Investigation</span>
                 </button>
-            </div>
-
-            <!-- Center: Newspaper Title & Tagline -->
-            <div class="md:col-span-6 text-center">
-                <a href="#" onclick="switchTab('intro', event)" class="inline-block">
-                    <h1 class="font-masthead text-4xl sm:text-6xl md:text-[64px] font-bold uppercase tracking-tight leading-none">
-                        THE STUDENT WIRE
-                    </h1>
-                </a>
-                <p class="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-gray-500 dark:text-gray-400 mt-2">
-                    INVESTIGATING DECLINING BIRTH RATES IN SELANGOR • EST. 2026
-                </p>
-            </div>
-
-            <!-- Right: Copy Investigation Link -->
-            <div class="flex justify-center md:justify-end md:col-span-3 items-center space-x-2">
                 <button onclick="showToast('Investigation link copied to clipboard!')" aria-label="Copy Link" class="px-3 h-7 rounded-full border border-gray-300 dark:border-neutral-700 flex items-center justify-center gap-1.5 hover:border-black dark:hover:border-white transition text-[11px] font-sans uppercase tracking-wider" title="Copy Investigation Link">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
                     <span>Share Link</span>
                 </button>
             </div>
+        </div>
+
+        <!-- Row 2: Centered Masthead & Subtitle -->
+        <div class="py-6 md:py-8 editorial-border-b text-center">
+            <a href="#" onclick="switchTab('intro', event)" class="inline-block">
+                <h1 class="font-masthead text-4xl sm:text-6xl md:text-[64px] font-bold uppercase tracking-tight leading-none">
+                    THE STUDENT WIRE
+                </h1>
+            </a>
+            <p class="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-gray-500 dark:text-gray-400 mt-2">
+                INVESTIGATING DECLINING BIRTH RATES IN SELANGOR • EST. 2026
+            </p>
         </div>
 
         <!-- Search Bar Drawer (Hidden by default) -->
@@ -169,25 +157,25 @@
             <div id="searchResultsBox" class="max-w-xl mx-auto mt-2 hidden divide-y divide-gray-200 dark:divide-neutral-800 text-xs font-sans"></div>
         </div>
 
-        <!-- Tabbed Navigation Bar (Replaces continuous scroll navigation) -->
+        <!-- Row 3: Single-Line Tabbed Navigation Bar -->
         <nav aria-label="Broadsheet Edition Tabs" class="editorial-border-b overflow-x-auto">
-            <ul role="tablist" class="flex items-center justify-start sm:justify-center space-x-2 sm:space-x-6 text-[11px] font-sans font-bold uppercase tracking-widest whitespace-nowrap px-1 pt-2">
-                <li>
+            <ul role="tablist" class="flex flex-nowrap items-center justify-start sm:justify-center whitespace-nowrap gap-x-4 sm:gap-x-8 text-[11px] font-sans font-bold uppercase tracking-widest px-1 pt-2">
+                <li class="shrink-0">
                     <button role="tab" id="tab-btn-intro" onclick="switchTab('intro')" class="tab-btn px-3 py-2.5 border-b-2 border-black dark:border-white text-black dark:text-white transition">
                         01. INTRODUCTION
                     </button>
                 </li>
-                <li>
+                <li class="shrink-0">
                     <button role="tab" id="tab-btn-report" onclick="switchTab('report')" class="tab-btn px-3 py-2.5 border-b-2 border-transparent text-gray-500 hover:text-black dark:hover:text-white transition">
                         02. WRITTEN REPORT
                     </button>
                 </li>
-                <li>
+                <li class="shrink-0">
                     <button role="tab" id="tab-btn-episodes" onclick="switchTab('episodes')" class="tab-btn px-3 py-2.5 border-b-2 border-transparent text-gray-500 hover:text-black dark:hover:text-white transition">
                         03. VIDEO EPISODES
                     </button>
                 </li>
-                <li>
+                <li class="shrink-0">
                     <button role="tab" id="tab-btn-interactive" onclick="switchTab('interactive')" class="tab-btn px-3 py-2.5 border-b-2 border-transparent text-gray-500 hover:text-black dark:hover:text-white transition">
                         04. INTERACTIVE DATA LAB
                     </button>
@@ -339,15 +327,6 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- Left Sticky Table of Contents & Live Evidence Inspector (4 cols) -->
-                <aside class="lg:col-span-4 lg:sticky lg:top-6 space-y-5">
-                    <!-- Section Navigator inside the single report -->
-                    <div class="border border-black dark:border-neutral-700 p-5 bg-gray-50/70 dark:bg-neutral-900/70 rounded-sm">
-                        <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-gray-500 block mb-3">
-                            REPORT SECTIONS
-                        </span>
-                        <ul class="space-y-2.5 font-serif text-sm">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start relative">
                 <!-- Left Sticky Table of Contents (3 cols) -->
                 <aside class="lg:col-span-3 lg:sticky lg:top-6 self-start">
@@ -357,11 +336,11 @@
                             REPORT SECTIONS
                         </span>
                         <ul class="space-y-2.5 font-serif text-sm">
-                            <li><a href="#rep-sec-1" class="hover:underline font-semibold flex justify-between"><span>I. The Replacement Deficit</span><span class="font-mono text-xs text-gray-400">01</span></a></li>
-                            <li><a href="#rep-sec-2" class="hover:underline font-semibold flex justify-between"><span>II. The Two-Bedroom Trap</span><span class="font-mono text-xs text-gray-400">02</span></a></li>
-                            <li><a href="#rep-sec-3" class="hover:underline font-semibold flex justify-between"><span>III. RM1,400 Infant Care</span><span class="font-mono text-xs text-gray-400">03</span></a></li>
-                            <li><a href="#rep-sec-4" class="hover:underline font-semibold flex justify-between"><span>IV. Corporate Commutes & Leave</span><span class="font-mono text-xs text-gray-400">04</span></a></li>
-                            <li><a href="#rep-sec-5" class="hover:underline font-semibold flex justify-between"><span>V. Policy Outlook to 2040</span><span class="font-mono text-xs text-gray-400">05</span></a></li>
+                            <li><a href="#rep-sec-1" class="hover:underline font-semibold flex justify-between gap-2"><span>I. The Replacement Deficit</span><span class="font-mono text-xs text-gray-400">01</span></a></li>
+                            <li><a href="#rep-sec-2" class="hover:underline font-semibold flex justify-between gap-2"><span>II. The Two-Bedroom Trap</span><span class="font-mono text-xs text-gray-400">02</span></a></li>
+                            <li><a href="#rep-sec-3" class="hover:underline font-semibold flex justify-between gap-2"><span>III. RM1,400 Infant Care</span><span class="font-mono text-xs text-gray-400">03</span></a></li>
+                            <li><a href="#rep-sec-4" class="hover:underline font-semibold flex justify-between gap-2"><span>IV. Corporate Commutes & Leave</span><span class="font-mono text-xs text-gray-400">04</span></a></li>
+                            <li><a href="#rep-sec-5" class="hover:underline font-semibold flex justify-between gap-2"><span>V. Policy Outlook to 2040</span><span class="font-mono text-xs text-gray-400">05</span></a></li>
                         </ul>
                         <p class="font-sans text-[11px] text-gray-500 mt-4 pt-3 border-t border-gray-200 dark:border-neutral-800">
                             Tip: Click any <strong>[DATA]</strong> tag in the text to inspect its source on the right.
