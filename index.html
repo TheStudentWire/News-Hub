@@ -178,6 +178,11 @@
                             04. Interactive Data Lab
                         </button>
                     </li>
+                    <li>
+                        <button type="button" onclick="switchTab('team')" id="tab-btn-team" class="tab-nav-btn pb-1.5 border-b-2 border-transparent text-[#3b6e8c] dark:text-[#82b8d9] hover:text-[#d9778b] transition cursor-pointer">
+                            05. About the Team
+                        </button>
+                    </li>
                 </ul>
             </nav>
         </header>
@@ -188,29 +193,31 @@
                 <span class="font-sans text-xs font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#82b8d9]">Edition Directory &bull; Selangor Birth Rate Investigation (Est. 2026)</span>
                 <button type="button" onclick="toggleIndexDrawer()" class="font-sans text-[11px] font-bold uppercase text-[#d9778b] hover:underline cursor-pointer">Close &times;</button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-sans text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 font-sans text-xs">
                 <div>
                     <span class="font-bold uppercase text-[10px] tracking-wider text-[#d9778b] block mb-1.5">01. Introduction</span>
                     <ul class="space-y-1 text-[11px]">
-                        <li><button onclick="switchTab('intro'); toggleIndexDrawer();" class="hover:underline text-left">Front Page Overview & News Package</button></li>
-                        <li><button onclick="openArticle('brief1'); toggleIndexDrawer();" class="hover:underline text-left">Shah Alam & Petaling Survey</button></li>
-                        <li><button onclick="openArticle('brief2'); toggleIndexDrawer();" class="hover:underline text-left">Cost of Living & Childcare Brief</button></li>
+                        <li><button onclick="switchTab('intro'); toggleIndexDrawer();" class="hover:underline text-left">Main Broadcast News Package</button></li>
+                        <li><button onclick="openArticle('brief1'); toggleIndexDrawer();" class="hover:underline text-left">Health Brief: OBGYN Insights</button></li>
+                        <li><button onclick="openArticle('brief2'); toggleIndexDrawer();" class="hover:underline text-left">Economy Brief: Lecturers' Analysis</button></li>
+                        <li><button onclick="openArticle('brief3'); toggleIndexDrawer();" class="hover:underline text-left">Experience Brief: Child-Free Couple</button></li>
                     </ul>
                 </div>
                 <div>
                     <span class="font-bold uppercase text-[10px] tracking-wider text-[#3b6e8c] dark:text-[#82b8d9] block mb-1.5">02. Written Report</span>
                     <ul class="space-y-1 text-[11px]">
-                        <li><button onclick="jumpToReportSection('rep-sec-1'); toggleIndexDrawer();" class="hover:underline text-left">I. The Replacement Deficit (1.5)</button></li>
-                        <li><button onclick="jumpToReportSection('rep-sec-2'); toggleIndexDrawer();" class="hover:underline text-left">II. The Two-Bedroom Housing Trap</button></li>
-                        <li><button onclick="jumpToReportSection('rep-sec-3'); toggleIndexDrawer();" class="hover:underline text-left">III. RM1,400 Infant Care Burden</button></li>
+                        <li><button onclick="jumpToReportSection('rep-sec-1'); toggleIndexDrawer();" class="hover:underline text-left">I. Overview: Selangor's 1.5 TFR</button></li>
+                        <li><button onclick="jumpToReportSection('rep-sec-2'); toggleIndexDrawer();" class="hover:underline text-left">II. Health: OBGYN Perspectives</button></li>
+                        <li><button onclick="jumpToReportSection('rep-sec-3'); toggleIndexDrawer();" class="hover:underline text-left">III. Economy: Economics Lecturers</button></li>
+                        <li><button onclick="jumpToReportSection('rep-sec-4'); toggleIndexDrawer();" class="hover:underline text-left">IV. Experience: Child-Free by Choice</button></li>
                     </ul>
                 </div>
                 <div>
                     <span class="font-bold uppercase text-[10px] tracking-wider text-[#d9778b] block mb-1.5">03. Video Episodes</span>
                     <ul class="space-y-1 text-[11px]">
-                        <li><button onclick="switchTab('episodes'); selectEpisode('doctor', 0); toggleIndexDrawer();" class="hover:underline text-left">Sec. I: Medical Doctors</button></li>
-                        <li><button onclick="switchTab('episodes'); selectEpisode('economist', 0); toggleIndexDrawer();" class="hover:underline text-left">Sec. II: Economists</button></li>
-                        <li><button onclick="switchTab('episodes'); selectEpisode('public', 0); toggleIndexDrawer();" class="hover:underline text-left">Sec. III: General Public</button></li>
+                        <li><button onclick="openEpisodeDirect(0); toggleIndexDrawer();" class="hover:underline text-left">Ep. 01: Health (OBGYN)</button></li>
+                        <li><button onclick="openEpisodeDirect(1); toggleIndexDrawer();" class="hover:underline text-left">Ep. 02: Economy (Lecturers)</button></li>
+                        <li><button onclick="openEpisodeDirect(2); toggleIndexDrawer();" class="hover:underline text-left">Ep. 03: Experience (Child-Free Couple)</button></li>
                     </ul>
                 </div>
                 <div>
@@ -221,217 +228,202 @@
                         <li><button onclick="switchTab('interactive'); toggleIndexDrawer();" class="hover:underline text-left">9-District Selangor Explorer</button></li>
                     </ul>
                 </div>
+                <div>
+                    <span class="font-bold uppercase text-[10px] tracking-wider text-[#d9778b] block mb-1.5">05. About the Team</span>
+                    <ul class="space-y-1 text-[11px]">
+                        <li><button onclick="switchTab('team'); toggleIndexDrawer();" class="hover:underline text-left">Meet the 5 Student Journalists</button></li>
+                    </ul>
+                </div>
             </div>
         </div>
 
         <!-- Expandable Search Bar -->
         <div id="searchDrawer" class="hidden py-3 border-b border-gray-300 dark:border-neutral-800 bg-gradient-to-r from-[#3b6e8c]/[0.05] to-[#d9778b]/[0.05] dark:bg-neutral-900 px-3 my-2 rounded-sm">
             <div class="flex items-center gap-3">
-                <input type="text" id="searchInput" onkeyup="performSearch()" placeholder="Search across Written Report, Video Episodes, Districts (e.g., Petaling, TFR, childcare)..." class="w-full bg-white dark:bg-neutral-800 border border-[#3b6e8c]/40 dark:border-neutral-700 px-3 py-2 text-sm font-sans rounded-sm focus:outline-none focus:border-[#d9778b]">
+                <input type="text" id="searchInput" onkeyup="performSearch()" placeholder="Search across Written Report, Video Episodes (OBGYN, Economy, Child-Free), or Team..." class="w-full bg-white dark:bg-neutral-800 border border-[#3b6e8c]/40 dark:border-neutral-700 px-3 py-2 text-sm font-sans rounded-sm focus:outline-none focus:border-[#d9778b]">
                 <button onclick="clearSearch()" class="font-sans text-xs uppercase tracking-wider px-3 py-2 border border-gray-300 dark:border-neutral-700 hover:bg-[#d9778b] hover:text-white rounded-sm">Clear</button>
             </div>
             <div id="searchResultsList" class="mt-3 space-y-2 hidden"></div>
         </div>
 
         <!-- ========================================================= -->
-        <!-- TAB 1: INTRODUCTION (BROADSHEET FRONT PAGE + NEWS PACKAGE) -->
+        <!-- TAB 1: INTRODUCTION (LEFT: INTRO + BRIEFS | CENTER: NEWS PACKAGE) -->
         <!-- ========================================================= -->
         <section id="tab-panel-intro" class="tab-panel pt-6 pb-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-                <!-- Left Sidebar Briefs (3 Columns) -->
-                <div class="lg:col-span-3 lg:border-r lg:border-[#3b6e8c]/30 dark:lg:border-[#82b8d9]/30 lg:pr-5 space-y-5">
-                    <!-- Brief 1 -->
-                    <article onclick="openArticle('brief1')" class="group cursor-pointer pb-4 p-3 rounded-sm bg-[#d9778b]/[0.07] dark:bg-[#d9778b]/10 border border-[#d9778b]/30 hover:border-[#d9778b] transition">
+                <!-- Left Sidebar: Introduction Card + 3 Topic Field Briefs (3 Columns) -->
+                <div class="lg:col-span-3 lg:border-r lg:border-[#3b6e8c]/30 dark:lg:border-[#82b8d9]/30 lg:pr-5 space-y-4">
+                    <!-- Moved Introduction Card -->
+                    <div class="p-3.5 rounded-sm bg-gradient-to-b from-[#3b6e8c]/[0.1] to-[#d9778b]/[0.1] dark:bg-neutral-900 border-2 border-[#3b6e8c]/50">
+                        <div class="flex items-center gap-1.5 mb-1.5">
+                            <span class="font-sans text-[9px] font-bold uppercase tracking-[0.16em] bg-[#d9778b] text-white px-2 py-0.5 rounded-xs">
+                                INTRODUCTION
+                            </span>
+                            <span class="font-sans text-[9px] font-bold uppercase tracking-wider text-[#3b6e8c] dark:text-[#82b8d9]">EST. 2026</span>
+                        </div>
+                        <h3 class="font-serif font-extrabold text-base leading-snug text-[#141414] dark:text-white">
+                            Empty Cradles in Malaysia’s Economic Engine
+                        </h3>
+                        <p class="font-serif text-[11.5px] text-gray-700 dark:text-gray-300 mt-1.5 leading-relaxed">
+                            Selangor drives over a quarter of Malaysia’s GDP, yet its fertility rate has fallen to 1.5 births per woman in 2026. Our team investigates this shift through three lenses: <strong>Health</strong>, <strong>Economy</strong>, and <strong>Lived Experience</strong>.
+                        </p>
+                        <button onclick="switchTab('report')" class="mt-2.5 w-full bg-[#3b6e8c] text-white py-1.5 px-2.5 font-sans text-[10px] font-bold uppercase tracking-wider rounded-xs hover:opacity-90 transition">
+                            Read Full Written Report »
+                        </button>
+                    </div>
+
+                    <!-- Brief 1: Health (OBGYN) -->
+                    <article onclick="openArticle('brief1')" class="group cursor-pointer p-3 rounded-sm bg-[#d9778b]/[0.07] dark:bg-[#d9778b]/10 border border-[#d9778b]/30 hover:border-[#d9778b] transition">
                         <div class="flex gap-3 items-start">
                             <div class="flex-1">
-                                <span class="font-sans text-[9px] font-bold uppercase tracking-widest text-[#d9778b] block mb-0.5">FIELD BRIEF 01</span>
+                                <span class="font-sans text-[9px] font-bold uppercase tracking-widest text-[#d9778b] block mb-0.5">BRIEF 01 &bull; HEALTH</span>
                                 <h3 class="font-serif font-bold text-[13px] leading-snug headline-hover">
-                                    Shah Alam & Petaling Survey: Young Couples Speak
+                                    OBGYN Insights: Delayed First Pregnancies in Selangor
                                 </h3>
-                                <p class="font-serif text-[11px] text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">
-                                    Over 68% of respondents aged 24–34 cite housing loans and infant care fees as key reasons for delaying children.
+                                <p class="font-serif text-[11px] text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">
+                                    Clinicians highlight rising maternal age and reproductive health realities in urban Selangor.
                                 </p>
                             </div>
-                            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/120x120/222222/ffffff?text=Brief+1'" alt="Young couple in Selangor" class="w-16 h-16 object-cover grayscale contrast-110 shrink-0 rounded-xs border border-[#d9778b]/40">
+                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/120x120/222222/ffffff?text=Health'" alt="OBGYN medical consultation" class="w-14 h-14 object-cover grayscale contrast-110 shrink-0 rounded-xs border border-[#d9778b]/40">
                         </div>
                     </article>
 
-                    <!-- Brief 2 -->
-                    <article onclick="openArticle('brief2')" class="group cursor-pointer pb-4 p-3 rounded-sm bg-[#3b6e8c]/[0.07] dark:bg-[#3b6e8c]/10 border border-[#3b6e8c]/30 hover:border-[#3b6e8c] transition">
+                    <!-- Brief 2: Economy (Economy Lecturers) -->
+                    <article onclick="openArticle('brief2')" class="group cursor-pointer p-3 rounded-sm bg-[#3b6e8c]/[0.07] dark:bg-[#3b6e8c]/10 border border-[#3b6e8c]/30 hover:border-[#3b6e8c] transition">
                         <div class="flex gap-3 items-start">
                             <div class="flex-1">
-                                <span class="font-sans text-[9px] font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#82b8d9] block mb-0.5">FIELD BRIEF 02</span>
+                                <span class="font-sans text-[9px] font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#82b8d9] block mb-0.5">BRIEF 02 &bull; ECONOMY</span>
                                 <h3 class="font-serif font-bold text-[13px] leading-snug headline-hover">
-                                    The RM1,400/Month Infant Care Reality
+                                    Economics Lecturers on Housing & Childcare Costs
                                 </h3>
-                                <p class="font-serif text-[11px] text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">
-                                    Registered taska fees in Subang Jaya and Damansara consume nearly a third of median entry-level salaries.
+                                <p class="font-serif text-[11px] text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">
+                                    Academic economists break down wage stagnation, RM520k starter homes, and taska expenses.
                                 </p>
                             </div>
-                            <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/120x120/222222/ffffff?text=Brief+2'" alt="Early childhood care" class="w-16 h-16 object-cover grayscale contrast-110 shrink-0 rounded-xs border border-[#3b6e8c]/40">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/120x120/222222/ffffff?text=Economy'" alt="Economics lecturer interview" class="w-14 h-14 object-cover grayscale contrast-110 shrink-0 rounded-xs border border-[#3b6e8c]/40">
                         </div>
                     </article>
 
-                    <!-- Brief 3 -->
-                    <article onclick="openArticle('brief3')" class="group cursor-pointer pb-4 p-3 rounded-sm bg-[#d9778b]/[0.07] dark:bg-[#d9778b]/10 border border-[#d9778b]/30 hover:border-[#d9778b] transition">
+                    <!-- Brief 3: Experience (Child-Free Married Couple) -->
+                    <article onclick="openArticle('brief3')" class="group cursor-pointer p-3 rounded-sm bg-[#d9778b]/[0.07] dark:bg-[#d9778b]/10 border border-[#d9778b]/30 hover:border-[#d9778b] transition">
                         <div class="flex gap-3 items-start">
                             <div class="flex-1">
-                                <span class="font-sans text-[9px] font-bold uppercase tracking-widest text-[#d9778b] block mb-0.5">FIELD BRIEF 03</span>
+                                <span class="font-sans text-[9px] font-bold uppercase tracking-widest text-[#d9778b] block mb-0.5">BRIEF 03 &bull; EXPERIENCE</span>
                                 <h3 class="font-serif font-bold text-[13px] leading-snug headline-hover">
-                                    Dr. Noraini Hashim: Demographic Shift Ahead
+                                    Child-Free by Choice: Inside a Married Couple’s Decision
                                 </h3>
-                                <p class="font-serif text-[11px] text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">
-                                    A deep interview with demographic researchers on what Selangor's shrinking youth cohort means by 2040.
+                                <p class="font-serif text-[11px] text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">
+                                    A Selangor couple shares candidly why lifestyle autonomy and financial peace shape their choice.
                                 </p>
                             </div>
-                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/120x120/222222/ffffff?text=Brief+3'" alt="Demographic researcher" class="w-16 h-16 object-cover grayscale contrast-110 shrink-0 rounded-xs border border-[#d9778b]/40">
-                        </div>
-                    </article>
-
-                    <!-- Brief 4 -->
-                    <article onclick="openArticle('brief4')" class="group cursor-pointer p-3 rounded-sm bg-[#3b6e8c]/[0.07] dark:bg-[#3b6e8c]/10 border border-[#3b6e8c]/30 hover:border-[#3b6e8c] transition">
-                        <div class="flex gap-3 items-start">
-                            <div class="flex-1">
-                                <span class="font-sans text-[9px] font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#82b8d9] block mb-0.5">FIELD BRIEF 04</span>
-                                <h3 class="font-serif font-bold text-[13px] leading-snug headline-hover">
-                                    Two Decades of Selangor Birth Data
-                                </h3>
-                                <p class="font-serif text-[11px] text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">
-                                    Tracing fertility rates from 2.4 births per woman in 2005 down to 1.5 in 2026 across all nine districts.
-                                </p>
-                            </div>
-                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/120x120/222222/ffffff?text=Brief+4'" alt="Selangor skyline" class="w-16 h-16 object-cover grayscale contrast-110 shrink-0 rounded-xs border border-[#3b6e8c]/40">
+                            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/120x120/222222/ffffff?text=Couple'" alt="Married couple in Selangor" class="w-14 h-14 object-cover grayscale contrast-110 shrink-0 rounded-xs border border-[#d9778b]/40">
                         </div>
                     </article>
                 </div>
 
-                <!-- Center Lead Introduction Story (6 Columns) -->
+                <!-- Center Lead Piece: Flagship News Package (6 Columns) -->
                 <div class="lg:col-span-6 lg:border-r lg:border-[#3b6e8c]/30 dark:lg:border-[#82b8d9]/30 lg:px-5">
-                    <article class="p-4 sm:p-5 rounded-sm bg-gradient-to-b from-[#3b6e8c]/[0.04] to-[#d9778b]/[0.05] dark:bg-neutral-900/50 border border-[#3b6e8c]/25">
-                        <div class="overflow-hidden mb-3.5 bg-gray-100 dark:bg-neutral-800 rounded-xs border border-[#3b6e8c]/30">
-                            <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=1000&q=85" onerror="this.src='https://placehold.co/800x520/2a2a2a/ffffff?text=Selangor+Investigation+2026'" alt="Quiet playground and residential towers in Selangor" class="w-full h-[300px] sm:h-[360px] object-cover grayscale contrast-110 hover:scale-[1.01] transition duration-500">
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                            <span class="font-sans text-[10px] font-bold uppercase tracking-[0.16em] bg-[#d9778b] text-white px-2 py-0.5 rounded-xs">
-                                INTRODUCTION
+                    <article class="p-4 sm:p-5 rounded-sm bg-gradient-to-b from-[#3b6e8c]/[0.06] to-[#d9778b]/[0.07] dark:bg-neutral-900/60 border border-[#d9778b]/50">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <span class="font-sans text-[10px] font-bold uppercase tracking-[0.16em] bg-[#d9778b] text-white px-2.5 py-0.5 rounded-xs">
+                                SPECIAL NEWS PACKAGE &bull; MAIN BROADCAST
                             </span>
-                            <span class="font-sans text-[10px] font-bold uppercase tracking-[0.16em] text-[#3b6e8c] dark:text-[#82b8d9]">
-                                SPECIAL INVESTIGATION &bull; EST. 2026
+                            <span class="font-sans text-[10px] font-bold uppercase tracking-[0.14em] text-[#3b6e8c] dark:text-[#82b8d9]">
+                                12:30 FEATURE REPORT
                             </span>
                         </div>
 
-                        <h2 class="font-serif font-extrabold text-3xl sm:text-[38px] leading-[1.08] tracking-tight mb-3 text-[#141414] dark:text-white">
-                            Empty Cradles in Malaysia’s Economic Engine: Why Selangor’s Birth Rate Keeps Falling
+                        <!-- Main News Package Video Player -->
+                        <div class="relative aspect-video bg-black rounded-xs overflow-hidden border border-[#3b6e8c]/50 mb-4 group">
+                            <img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1100&q=85" onerror="this.src='https://placehold.co/960x540/1a1a1a/ffffff?text=News+Package+Broadcast'" alt="Special Broadcast News Package" class="w-full h-full object-cover opacity-75 grayscale contrast-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-between p-4 text-white">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-sans text-[9px] font-bold uppercase tracking-widest bg-[#3b6e8c] text-white px-2 py-0.5">THE STUDENT WIRE TV</span>
+                                    <span class="font-mono text-[10px] bg-black/60 px-2 py-0.5 border border-white/20">HD 1080P &bull; EST. 2026</span>
+                                </div>
+                                <div class="flex flex-col items-center text-center my-auto">
+                                    <button type="button" onclick="playNewsPackagePreview()" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white text-[#3b6e8c] hover:bg-[#d9778b] hover:text-white flex items-center justify-center hover:scale-105 transition shadow-lg" aria-label="Play News Package">
+                                        <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                    </button>
+                                    <span id="newsPkgStatus" class="font-sans text-[11px] uppercase tracking-widest mt-2.5 text-gray-200">Click to Screen Flagship News Package</span>
+                                </div>
+                                <div class="w-full bg-white/25 h-1.5 rounded-full overflow-hidden">
+                                    <div id="newsPkgProgressBar" class="bg-gradient-to-r from-[#82b8d9] to-[#d9778b] h-full w-0 transition-all duration-300"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h2 class="font-serif font-extrabold text-2xl sm:text-[34px] leading-[1.1] tracking-tight mb-3 text-[#141414] dark:text-white">
+                            Selangor’s Shrinking Cradles: Health, Economics & Choice Behind the 1.5 Birth Rate
                         </h2>
 
                         <p class="font-serif text-sm text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                            Selangor drives over a quarter of Malaysia’s GDP and attracts thousands of young graduates every year—yet its fertility rate has dropped below the 2.1 replacement threshold to an estimated 1.5 births per woman in 2026. Over three months of reporting across Shah Alam, Petaling Jaya, Klang, and Hulu Langat, <em>The Student Wire</em> investigates how high-density housing, rising childcare costs, and workplace pressures are reshaping family planning for an entire generation.
+                            Our flagship multimedia news package brings together voices from across Selangor: an <strong>OBGYN specialist</strong> on clinical fertility trends, <strong>economics lecturers</strong> on housing and childcare pressures, and a <strong>married couple choosing to remain child-free</strong> in today’s Klang Valley.
                         </p>
 
-                        <!-- Quick Tab Jump Buttons -->
+                        <!-- Quick Navigation Buttons -->
                         <div class="flex flex-wrap gap-2.5 pt-3 border-t border-[#d9778b]/30 font-sans text-xs">
-                            <button onclick="switchTab('report')" class="bg-gradient-to-r from-[#3b6e8c] to-[#2c5770] text-white px-4 py-2.5 font-bold uppercase tracking-wider rounded-sm hover:opacity-95 transition shadow-sm">
-                                Read Full Written Report »
+                            <button onclick="switchTab('episodes')" class="bg-gradient-to-r from-[#d9778b] to-[#b85368] text-white px-4 py-2.5 font-bold uppercase tracking-wider rounded-sm hover:opacity-95 transition shadow-sm">
+                                Watch All 3 Full Interviews »
                             </button>
-                            <button onclick="switchTab('episodes')" class="border-2 border-[#d9778b] bg-[#d9778b]/10 text-[#b85368] dark:text-[#e895a7] px-4 py-2 font-bold uppercase tracking-wider rounded-sm hover:bg-[#d9778b] hover:text-white transition">
-                                Watch Video Episodes
+                            <button onclick="switchTab('report')" class="border-2 border-[#3b6e8c] bg-[#3b6e8c]/10 text-[#3b6e8c] dark:text-[#82b8d9] px-4 py-2 font-bold uppercase tracking-wider rounded-sm hover:bg-[#3b6e8c] hover:text-white transition">
+                                Read Written Report
                             </button>
-                            <button onclick="switchTab('interactive')" class="border-2 border-[#3b6e8c] bg-[#3b6e8c]/10 text-[#3b6e8c] dark:text-[#82b8d9] px-4 py-2 font-bold uppercase tracking-wider rounded-sm hover:bg-[#3b6e8c] hover:text-white transition">
-                                Open Interactive Lab
+                            <button onclick="switchTab('team')" class="border border-gray-400 dark:border-neutral-600 px-3.5 py-2 font-bold uppercase tracking-wider rounded-sm hover:border-[#d9778b] transition">
+                                Meet the Team
                             </button>
                         </div>
                     </article>
                 </div>
 
                 <!-- Right Sidebar Features (3 Columns) -->
-                <div class="lg:col-span-3 space-y-6">
+                <div class="lg:col-span-3 space-y-5">
                     <!-- Right Feature 1 -->
-                    <article onclick="switchTab('interactive')" class="group cursor-pointer pb-5 p-3.5 rounded-sm bg-[#3b6e8c]/[0.07] dark:bg-[#3b6e8c]/10 border border-[#3b6e8c]/35 hover:border-[#3b6e8c] transition">
+                    <article onclick="switchTab('interactive')" class="group cursor-pointer p-3.5 rounded-sm bg-[#3b6e8c]/[0.07] dark:bg-[#3b6e8c]/10 border border-[#3b6e8c]/35 hover:border-[#3b6e8c] transition">
                         <div class="overflow-hidden mb-3 bg-gray-100 dark:bg-neutral-800 rounded-xs">
-                            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x260/222222/ffffff?text=Housing+Costs'" alt="High-rise apartments in Selangor" class="w-full h-36 object-cover grayscale contrast-110 group-hover:scale-105 transition duration-300">
+                            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x260/222222/ffffff?text=Data+Lab'" alt="High-rise apartments in Selangor" class="w-full h-32 object-cover grayscale contrast-110 group-hover:scale-105 transition duration-300">
                         </div>
-                        <span class="font-sans text-[9px] font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#82b8d9]">INTERACTIVE SIMULATOR</span>
+                        <span class="font-sans text-[9px] font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#82b8d9]">INTERACTIVE DATA LAB</span>
                         <h3 class="font-serif font-bold text-base leading-snug headline-hover mt-0.5">
-                            Can a Young Selangor Household Afford a Second Child?
+                            AI Data Motion Graphic & Budget Stress-Test
                         </h3>
                         <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">
-                            Test real Klang Valley monthly wages against rent, taska fees, and commuting expenses in our interactive calculator.
+                            Watch our AI-assisted fertility trend motion graphic and test Selangor wages against childcare and housing costs.
                         </p>
                     </article>
 
                     <!-- Right Feature 2 -->
                     <article onclick="switchTab('episodes')" class="group cursor-pointer p-3.5 rounded-sm bg-[#d9778b]/[0.07] dark:bg-[#d9778b]/10 border border-[#d9778b]/35 hover:border-[#d9778b] transition">
                         <div class="overflow-hidden mb-3 bg-gray-100 dark:bg-neutral-800 rounded-xs">
-                            <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x260/222222/ffffff?text=Maternity+Ward'" alt="Hospital maternity ward corridor" class="w-full h-36 object-cover grayscale contrast-125 group-hover:scale-105 transition duration-300">
+                            <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x260/222222/ffffff?text=3+Episodes'" alt="Interview screening preview" class="w-full h-32 object-cover grayscale contrast-125 group-hover:scale-105 transition duration-300">
                         </div>
-                        <span class="font-sans text-[9px] font-bold uppercase tracking-widest text-[#d9778b]">VIDEO EPISODES</span>
+                        <span class="font-sans text-[9px] font-bold uppercase tracking-widest text-[#d9778b]">3 VIDEO EPISODES</span>
                         <h3 class="font-serif font-bold text-base leading-snug headline-hover mt-0.5">
-                            Inside Selangor's Maternity Wards: Shifting Delivery Numbers
+                            Three Voices: OBGYN, Economics Lecturers & Child-Free Couple
                         </h3>
                         <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">
-                            Public and private O&G clinicians share what changing delivery room trends reveal about first-time parents.
+                            Explore our three dedicated video episodes examining medical, economic, and personal dimensions.
+                        </p>
+                    </article>
+
+                    <!-- Right Feature 3: About the Team Teaser -->
+                    <article onclick="switchTab('team')" class="group cursor-pointer p-3.5 rounded-sm bg-gradient-to-r from-[#3b6e8c]/[0.06] to-[#d9778b]/[0.06] border border-[#3b6e8c]/30 hover:border-[#d9778b] transition">
+                        <span class="font-sans text-[9px] font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#82b8d9]">NEWSROOM CREDITS</span>
+                        <h3 class="font-serif font-bold text-sm leading-snug headline-hover mt-0.5">
+                            Produced by 5 Student Investigative Journalists »
+                        </h3>
+                        <p class="font-serif text-[11px] text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">
+                            Meet the five-member reporting, video production, and data visualization team behind <em>The Student Wire</em>.
                         </p>
                     </article>
                 </div>
 
             </div>
-
-            <!-- Main Page Feature: Special Investigative News Package -->
-            <div class="mt-8 pt-6 border-t-2 border-[#3b6e8c]">
-                <div class="editorial-double-rule mb-5"></div>
-                <div class="border border-[#d9778b]/60 dark:border-[#e895a7]/40 bg-gradient-to-r from-[#3b6e8c]/[0.06] via-[#d9778b]/[0.07] to-[#3b6e8c]/[0.06] dark:bg-neutral-900 p-5 sm:p-7 rounded-sm">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                        <!-- Left: News Package Video Preview Box (7 cols) -->
-                        <div class="lg:col-span-7">
-                            <div class="relative aspect-video bg-black rounded-xs overflow-hidden border border-[#3b6e8c]/50 group">
-                                <img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1100&q=85" onerror="this.src='https://placehold.co/960x540/1a1a1a/ffffff?text=News+Package+Broadcast'" alt="Special Broadcast News Package" class="w-full h-full object-cover opacity-75 grayscale contrast-110">
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-between p-4 sm:p-5 text-white">
-                                    <div class="flex items-center justify-between">
-                                        <span class="font-sans text-[10px] font-bold uppercase tracking-widest bg-[#d9778b] text-white px-2.5 py-1">SPECIAL NEWS PACKAGE &bull; MAIN BROADCAST</span>
-                                        <span class="font-mono text-[11px] bg-[#3b6e8c]/90 px-2 py-0.5 border border-white/20">12:30 FULL REPORT</span>
-                                    </div>
-                                    <div class="flex flex-col items-center text-center my-auto">
-                                        <button type="button" onclick="playNewsPackagePreview()" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white text-[#3b6e8c] hover:bg-[#d9778b] hover:text-white flex items-center justify-center hover:scale-105 transition shadow-lg" aria-label="Play News Package">
-                                            <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                        </button>
-                                        <span id="newsPkgStatus" class="font-sans text-[11px] uppercase tracking-widest mt-2.5 text-gray-200">Click to Screen Broadcast Package</span>
-                                    </div>
-                                    <div class="w-full bg-white/25 h-1.5 rounded-full overflow-hidden">
-                                        <div id="newsPkgProgressBar" class="bg-gradient-to-r from-[#82b8d9] to-[#d9778b] h-full w-0 transition-all duration-300"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right: Editorial Package Overview (5 cols) -->
-                        <div class="lg:col-span-5 space-y-3">
-                            <span class="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#3b6e8c] dark:text-[#82b8d9]">
-                                MULTIMEDIA NEWS PACKAGE &bull; EST. 2026
-                            </span>
-                            <h3 class="font-masthead text-2xl sm:text-3xl uppercase tracking-tight leading-tight">
-                                Selangor's Shrinking Cradles: The Full Investigative News Package
-                            </h3>
-                            <p class="font-serif text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-                                Combining field reporting from Shah Alam, Petaling Jaya, and Klang with voices from medical specialists, economists, and young working parents, our flagship broadcast news package examines why Malaysia's wealthiest state is seeing fewer births.
-                            </p>
-                            <div class="pt-2 flex flex-wrap gap-2.5 font-sans text-xs">
-                                <button type="button" onclick="switchTab('episodes')" class="bg-[#3b6e8c] text-white px-4 py-2 font-bold uppercase tracking-wider rounded-sm hover:opacity-90 transition">
-                                    Explore Full Interviews »
-                                </button>
-                                <button type="button" onclick="switchTab('interactive')" class="border border-[#d9778b] text-[#b85368] dark:text-[#e895a7] px-4 py-2 font-bold uppercase tracking-wider rounded-sm hover:bg-[#d9778b] hover:text-white transition">
-                                    View AI Data Graphic
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 2: ONE UNIFIED WRITTEN REPORT                         -->
+        <!-- TAB 2: ONE UNIFIED WRITTEN REPORT (HEALTH, ECONOMY, EXPERIENCE) -->
         <!-- ========================================================= -->
         <section id="tab-panel-report" class="tab-panel hidden pb-12">
             <!-- Report Header -->
@@ -441,13 +433,13 @@
                     THE COMPLETE INVESTIGATIVE REPORT &bull; EST. 2026
                 </span>
                 <h2 class="font-serif font-extrabold text-3xl sm:text-5xl leading-tight mt-2 mb-3">
-                    Priced Out of Parenthood: Inside Selangor’s Demographic Slowdown
+                    Health, Economics & Choice: Inside Selangor’s Declining Birth Rate
                 </h2>
                 <p class="font-serif italic text-base sm:text-lg text-[#3b6e8c] dark:text-[#82b8d9]">
-                    An investigative report examining housing footprints, infant care costs, workplace rigidity, and the future of Malaysia’s wealthiest state.
+                    Drawing on interviews with an OBGYN specialist, economics lecturers, and a married couple choosing to be child-free.
                 </p>
                 <div class="font-sans text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400 mt-4 pt-3 border-t border-[#d9778b]/30">
-                    By The Student Wire Investigative Desk &bull; 8 Min Read &bull; Click highlighted data tags to inspect sources
+                    By The Student Wire Investigative Desk &bull; Click [DATA] tags to inspect sources or watch each section's interview
                 </div>
             </div>
 
@@ -458,100 +450,150 @@
                 <aside class="lg:col-span-3 lg:sticky lg:top-6 self-start">
                     <div class="border border-[#3b6e8c]/40 dark:border-[#82b8d9]/40 p-4 bg-gradient-to-b from-[#3b6e8c]/[0.06] to-[#d9778b]/[0.06] dark:bg-neutral-900 rounded-sm">
                         <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#82b8d9] block mb-2.5 pb-1.5 border-b border-[#d9778b]/30">Report Sections</span>
-                        <ul class="space-y-2 font-serif text-xs">
+                        <ul class="space-y-2.5 font-serif text-xs">
                             <li><a href="#rep-sec-1" class="hover:text-[#d9778b] flex justify-between"><span>I. The Replacement Deficit</span><span class="text-[#3b6e8c] dark:text-[#82b8d9] font-sans font-bold">01</span></a></li>
-                            <li><a href="#rep-sec-2" class="hover:text-[#d9778b] flex justify-between"><span>II. The Two-Bedroom Trap</span><span class="text-[#d9778b] font-sans font-bold">02</span></a></li>
-                            <li><a href="#rep-sec-3" class="hover:text-[#d9778b] flex justify-between"><span>III. RM1,400 Infant Care</span><span class="text-[#3b6e8c] dark:text-[#82b8d9] font-sans font-bold">03</span></a></li>
-                            <li><a href="#rep-sec-4" class="hover:text-[#d9778b] flex justify-between"><span>IV. Corporate Commutes & Leave</span><span class="text-[#d9778b] font-sans font-bold">04</span></a></li>
-                            <li><a href="#rep-sec-5" class="hover:text-[#d9778b] flex justify-between"><span>V. Policy Outlook to 2040</span><span class="text-[#3b6e8c] dark:text-[#82b8d9] font-sans font-bold">05</span></a></li>
+                            <li><a href="#rep-sec-2" class="hover:text-[#d9778b] flex justify-between"><span>II. Health (OBGYN)</span><span class="text-[#d9778b] font-sans font-bold">02</span></a></li>
+                            <li><a href="#rep-sec-3" class="hover:text-[#d9778b] flex justify-between"><span>III. Economy (Lecturers)</span><span class="text-[#3b6e8c] dark:text-[#82b8d9] font-sans font-bold">03</span></a></li>
+                            <li><a href="#rep-sec-4" class="hover:text-[#d9778b] flex justify-between"><span>IV. Experience (Child-Free)</span><span class="text-[#d9778b] font-sans font-bold">04</span></a></li>
+                            <li><a href="#rep-sec-5" class="hover:text-[#d9778b] flex justify-between"><span>V. Outlook to 2040</span><span class="text-[#3b6e8c] dark:text-[#82b8d9] font-sans font-bold">05</span></a></li>
                         </ul>
                         <p class="font-sans text-[10px] text-gray-500 mt-3 pt-2.5 border-t border-gray-200 dark:border-neutral-800 leading-relaxed">
-                            Tip: Click any <span class="font-bold text-[#3b6e8c] dark:text-[#82b8d9]">[DATA]</span> tag in the text to update the floating Evidence Inspector on the right.
+                            Tip: Click any <span class="font-bold text-[#3b6e8c] dark:text-[#82b8d9]">[DATA]</span> tag to update the floating Evidence Inspector, or use the video buttons after each topic.
                         </p>
                     </div>
                 </aside>
 
                 <!-- Center Unified Long-Form Article Body (6 Columns) -->
-                <article class="lg:col-span-6 font-serif text-base sm:text-[17px] leading-[1.82] space-y-6 text-gray-800 dark:text-gray-200">
+                <article class="lg:col-span-6 font-serif text-base sm:text-[17px] leading-[1.82] space-y-7 text-gray-800 dark:text-gray-200">
                     <!-- Lead Image -->
-                    <figure class="mb-6">
-                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=85" onerror="this.src='https://placehold.co/900x480/222222/ffffff?text=Selangor+Urban+Corridor'" alt="High density residential apartments in Selangor" class="w-full h-64 sm:h-80 object-cover grayscale contrast-110 rounded-xs border border-[#3b6e8c]/30">
+                    <figure class="mb-4">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=85" onerror="this.src='https://placehold.co/900x480/222222/ffffff?text=Selangor+Urban+Corridor'" alt="High density residential apartments in Selangor" class="w-full h-64 sm:h-76 object-cover grayscale contrast-110 rounded-xs border border-[#3b6e8c]/30">
                         <figcaption class="font-sans text-[11px] text-gray-500 mt-2">
-                            High-density residential towers along the Klang Valley corridor. Compact floor plans and rising fixed costs are reshaping family planning across Selangor.
+                            High-density residential towers across Selangor. Medical timelines, household economics, and changing personal priorities are reshaping family planning.
                         </figcaption>
                     </figure>
 
+                    <!-- Section I -->
                     <div id="rep-sec-1" class="scroll-mt-8">
                         <h3 class="font-masthead text-2xl uppercase tracking-tight text-[#3b6e8c] dark:text-[#82b8d9] mb-2">
-                            I. The Replacement Deficit
+                            I. The Replacement Deficit in Selangor
                         </h3>
                         <p>
-                            On weekday mornings in Shah Alam’s Section 7, commuter traffic builds before dawn while nearby neighborhood kindergartens report smaller incoming toddler cohorts than a decade ago. Demographic projections compiled for 2026 place Selangor’s Total Fertility Rate at approximately
+                            Demographic projections compiled for 2026 place Selangor’s Total Fertility Rate at approximately
                             <button type="button" onclick="inspectEvidence('tfr', this)" class="data-pill active-pill">1.5 births per woman [DATA]</button>,
-                            significantly below the 2.1 threshold required for a population to replace itself without inward migration.
-                        </p>
-                        <p class="mt-4">
-                            For decades, internal migration from other Malaysian states masked Selangor’s declining birth numbers, keeping schools and labor pools expanding. Yet demographers warn that as birth rates fall nationwide, Selangor can no longer rely indefinitely on young workers arriving from outside the state.
+                            significantly below the 2.1 replacement threshold required for a population to replace itself without inward migration. To understand what is driving this trend beneath the statistics, <em>The Student Wire</em> examined three interconnected dimensions: clinical maternal health, household economics, and the lived experience of modern marriage.
                         </p>
                     </div>
 
-                    <div id="rep-sec-2" class="scroll-mt-8 pt-2">
-                        <h3 class="font-masthead text-2xl uppercase tracking-tight text-[#d9778b] mb-2">
-                            II. The Two-Bedroom Housing Trap
+                    <!-- Section II: Health (OBGYN) -->
+                    <div id="rep-sec-2" class="scroll-mt-8 pt-3 border-t border-gray-200 dark:border-neutral-800">
+                        <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#d9778b]">TOPIC 01 &bull; HEALTH PERSPECTIVE</span>
+                        <h3 class="font-masthead text-2xl uppercase tracking-tight text-[#d9778b] mt-0.5 mb-2">
+                            II. Health: What Selangor’s OBGYN Specialists See in the Clinic
                         </h3>
                         <p>
-                            Across Petaling, Subang Jaya, and Puchong, newly launched transit-oriented apartments cater overwhelmingly to single professionals or childless couples. Property transaction records show starter family apartments near rail lines averaging
-                            <button type="button" onclick="inspectEvidence('housing', this)" class="data-pill">RM520,000 for 850 sq ft [DATA]</button>,
-                            leaving young dual-income borrowers dedicating more than a third of take-home pay to mortgages before accounting for maintenance fees and utilities.
+                            In our interview with an Obstetrics & Gynaecology (OBGYN) specialist practicing in Selangor, one pattern stood out immediately: patients are coming in for their first pregnancies significantly later than a decade ago. Statewide data mirrors this clinical shift, with the mean age of first-time mothers reaching
+                            <button type="button" onclick="inspectEvidence('age', this)" class="data-pill">29.4 years old [DATA]</button>.
                         </p>
-                        <blockquote class="my-5 pl-4 py-3 pr-3 border-l-4 border-[#d9778b] bg-[#d9778b]/[0.08] dark:bg-[#d9778b]/15 italic font-serif text-lg text-[#141414] dark:text-white rounded-r-sm">
-                            “We wanted two children when we got married in 2022. Once we calculated a three-bedroom mortgage in Petaling Jaya plus infant care, having a second child felt financially reckless.”
-                            <footer class="font-sans not-italic text-xs uppercase tracking-wider text-[#b85368] dark:text-[#e895a7] mt-1 font-semibold">— Aina & Hakim, 31 & 33, Ara Damansara Residents</footer>
-                        </blockquote>
-                    </div>
-
-                    <div id="rep-sec-3" class="scroll-mt-8 pt-2">
-                        <h3 class="font-masthead text-2xl uppercase tracking-tight text-[#3b6e8c] dark:text-[#82b8d9] mb-2">
-                            III. RM1,400 Infant Care & The "Second-Child Penalty"
-                        </h3>
-                        <p>
-                            Unlike rural households where grandparents frequently assist with daytime caregiving, nuclear families in urbanized Selangor depend heavily on licensed nurseries. Our field audit of 35 registered centers across Petaling and Hulu Langat found monthly infant fees averaging
-                            <button type="button" onclick="inspectEvidence('childcare', this)" class="data-pill">RM1,400 per child (38% income load) [DATA]</button>.
-                            When couples factor in diapers, formula, and pediatric visits, the marginal cost of a second child pushes many median-income households into monthly deficits.
+                        <p class="mt-3">
+                            According to the OBGYN specialist, delaying marriage and first childbirth into the early-to-mid thirties narrows the biological window for having two or three children, while increasing reliance on fertility consultations and high-risk pregnancy monitoring. Chronic urban stress, irregular sleep, and demanding work schedules further compound reproductive health challenges among young Selangor couples.
                         </p>
-                    </div>
-
-                    <div id="rep-sec-4" class="scroll-mt-8 pt-2">
-                        <h3 class="font-masthead text-2xl uppercase tracking-tight text-[#d9778b] mb-2">
-                            IV. Corporate Commutes & Workplace Rigidity
-                        </h3>
-                        <p>
-                            Time poverty compounds financial pressure. Average round-trip commutes between outer suburbs like Klang or Rawang and central business hubs exceed two hours daily. Alongside later entry into full-time employment, the mean age of first-time mothers in Selangor has climbed to
-                            <button type="button" onclick="inspectEvidence('age', this)" class="data-pill">29.4 years old [DATA]</button>,
-                            narrowing the biological and financial window for larger families.
-                        </p>
-                    </div>
-
-                    <div id="rep-sec-5" class="scroll-mt-8 pt-2">
-                        <h3 class="font-masthead text-2xl uppercase tracking-tight text-[#3b6e8c] dark:text-[#82b8d9] mb-2">
-                            V. Policy Outlook to 2040
-                        </h3>
-                        <p>
-                            Without structural relief—such as employer-subsidized workplace crèches, expanded early-childhood vouchers, and affordable three-bedroom family housing near public transit—Selangor risks entering an accelerated aging curve by 2040, straining state healthcare and slowing economic dynamism.
-                        </p>
-                    </div>
-
-                    <!-- Next Tab CTA -->
-                    <div class="pt-6 border-t-2 border-[#3b6e8c] flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-sans text-xs">
-                        <span class="font-bold uppercase tracking-wider text-[#3b6e8c] dark:text-[#82b8d9]">Continue Exploring:</span>
-                        <div class="flex flex-wrap gap-3">
-                            <button onclick="switchTab('episodes')" class="bg-[#3b6e8c] text-white px-4 py-2 font-bold uppercase tracking-wider rounded-sm hover:opacity-90 transition">
-                                Watch Expert & Public Interviews »
-                            </button>
-                            <button onclick="switchTab('interactive')" class="border border-[#d9778b] text-[#b85368] dark:text-[#e895a7] px-4 py-2 font-bold uppercase tracking-wider rounded-sm hover:bg-[#d9778b] hover:text-white transition">
-                                View AI Data Graphic & Simulator »
+                        <!-- Direct Button to Episode 1 (OBGYN) -->
+                        <div class="mt-4 p-3.5 rounded-sm bg-[#d9778b]/[0.08] border border-[#d9778b]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-sans text-xs">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#d9778b] block">RELATED VIDEO INTERVIEW</span>
+                                <span class="font-bold text-[#141414] dark:text-white">Episode 01: Health — Interview with an OBGYN Specialist</span>
+                            </div>
+                            <button type="button" onclick="openEpisodeDirect(0)" class="shrink-0 bg-[#d9778b] text-white px-3.5 py-2 font-bold uppercase tracking-wider rounded-sm hover:opacity-90 transition cursor-pointer">
+                                Watch Episode 01 »
                             </button>
                         </div>
+                    </div>
+
+                    <!-- Section III: Economy (Economics Lecturers) -->
+                    <div id="rep-sec-3" class="scroll-mt-8 pt-3 border-t border-gray-200 dark:border-neutral-800">
+                        <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#82b8d9]">TOPIC 02 &bull; ECONOMIC PERSPECTIVE</span>
+                        <h3 class="font-masthead text-2xl uppercase tracking-tight text-[#3b6e8c] dark:text-[#82b8d9] mt-0.5 mb-2">
+                            III. Economy: Structural Pressures Analyzed by Economics Lecturers
+                        </h3>
+                        <p>
+                            When we spoke with university economics lecturers specializing in Malaysian household and labor economics, they emphasized that Selangor’s falling birth rate is a rational economic response to rising fixed living costs. Starter family apartments near Klang Valley transit corridors average
+                            <button type="button" onclick="inspectEvidence('housing', this)" class="data-pill">RM520,000 for 850 sq ft [DATA]</button>,
+                            while licensed infant care centers charge an average of
+                            <button type="button" onclick="inspectEvidence('childcare', this)" class="data-pill">RM1,400 per child (38% income load) [DATA]</button>.
+                        </p>
+                        <p class="mt-3">
+                            As the lecturers explained, when entry-level and mid-career wages fail to keep pace with urban housing, transport, and early-childhood education expenses, couples face a steep "second-child penalty"—and Selangor risks a tighter local workforce and higher eldercare dependency ratio by 2040.
+                        </p>
+                        <!-- Direct Button to Episode 2 (Economics Lecturers) -->
+                        <div class="mt-4 p-3.5 rounded-sm bg-[#3b6e8c]/[0.08] border border-[#3b6e8c]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-sans text-xs">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#3b6e8c] dark:text-[#82b8d9] block">RELATED VIDEO INTERVIEW</span>
+                                <span class="font-bold text-[#141414] dark:text-white">Episode 02: Economy — Interview with Economics Lecturers</span>
+                            </div>
+                            <button type="button" onclick="openEpisodeDirect(1)" class="shrink-0 bg-[#3b6e8c] text-white px-3.5 py-2 font-bold uppercase tracking-wider rounded-sm hover:opacity-90 transition cursor-pointer">
+                                Watch Episode 02 »
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Section IV: Experience (Child-Free Married Couple) -->
+                    <div id="rep-sec-4" class="scroll-mt-8 pt-3 border-t border-gray-200 dark:border-neutral-800">
+                        <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#d9778b]">TOPIC 03 &bull; LIVED EXPERIENCE</span>
+                        <h3 class="font-masthead text-2xl uppercase tracking-tight text-[#d9778b] mt-0.5 mb-2">
+                            IV. Experience: Why a Selangor Married Couple Chose to Be Child-Free
+                        </h3>
+                        <p>
+                            Beyond macroeconomics and clinical charts lies a quiet cultural shift in how young Selangorians define a fulfilling marriage. We interviewed a married couple living in Selangor who consciously decided to remain child-free—not out of crisis, but through deliberate long-term planning.
+                        </p>
+                        <blockquote class="my-4 pl-4 py-3 pr-3 border-l-4 border-[#d9778b] bg-[#d9778b]/[0.08] dark:bg-[#d9778b]/15 italic font-serif text-lg text-[#141414] dark:text-white rounded-r-sm">
+                            “Parenthood should be a wholehearted commitment, not something you do out of social pressure. Choosing to be child-free allows us to care for our aging parents, protect our mental health, and build financial security.”
+                            <footer class="font-sans not-italic text-xs uppercase tracking-wider text-[#b85368] dark:text-[#e895a7] mt-1 font-semibold">— Married Couple Interviewed in Selangor (Est. 2026)</footer>
+
+                            <!-- Spoken Quote Audio Clip Player (Placeholder ready for final MP3) -->
+                            <div class="not-italic mt-3 pt-3 border-t border-[#d9778b]/30 font-sans">
+                                <div class="flex items-center gap-3 bg-white/90 dark:bg-neutral-900 border border-[#3b6e8c]/35 px-3 py-2 rounded-sm">
+                                    <button type="button" id="quoteAudioBtn" onclick="toggleQuoteAudio()" class="w-8 h-8 rounded-full bg-gradient-to-r from-[#3b6e8c] to-[#d9778b] text-white flex items-center justify-center shrink-0 hover:opacity-90 transition cursor-pointer" aria-label="Play or pause spoken quote">
+                                        <svg id="quoteAudioPlayIcon" class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        <svg id="quoteAudioPauseIcon" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                                    </button>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider mb-1">
+                                            <span class="text-[#3b6e8c] dark:text-[#82b8d9] truncate">Audio Excerpt &bull; Sourceperson Voice Clip</span>
+                                            <span id="quoteAudioTime" class="font-mono text-gray-500 shrink-0 ml-2">00:00 / 00:24</span>
+                                        </div>
+                                        <div onclick="scrubQuoteAudio(event)" class="w-full h-1.5 bg-gray-200 dark:bg-neutral-700 rounded-full overflow-hidden cursor-pointer" title="Click to scrub audio">
+                                            <div id="quoteAudioProgress" class="h-full w-0 bg-gradient-to-r from-[#3b6e8c] to-[#d9778b] transition-all duration-150"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Replace src="" with your final audio file path (e.g., audio/couple-quote.mp3) when ready -->
+                                <audio id="quoteAudioElement" preload="metadata"></audio>
+                            </div>
+                        </blockquote>
+                        <p>
+                            Their perspective reflects a growing cohort of dual-income, no-kids (DINK) households in urban Selangor who prioritize emotional readiness, career mobility, and quality of life over traditional family size expectations.
+                        </p>
+                        <!-- Direct Button to Episode 3 (Child-Free Couple) -->
+                        <div class="mt-4 p-3.5 rounded-sm bg-[#d9778b]/[0.08] border border-[#d9778b]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-sans text-xs">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#d9778b] block">RELATED VIDEO INTERVIEW</span>
+                                <span class="font-bold text-[#141414] dark:text-white">Episode 03: Experience — Child-Free Married Couple</span>
+                            </div>
+                            <button type="button" onclick="openEpisodeDirect(2)" class="shrink-0 bg-[#d9778b] text-white px-3.5 py-2 font-bold uppercase tracking-wider rounded-sm hover:opacity-90 transition cursor-pointer">
+                                Watch Episode 03 »
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Section V -->
+                    <div id="rep-sec-5" class="scroll-mt-8 pt-3 border-t border-gray-200 dark:border-neutral-800">
+                        <h3 class="font-masthead text-2xl uppercase tracking-tight text-[#3b6e8c] dark:text-[#82b8d9] mb-2">
+                            V. Policy & Societal Outlook to 2040
+                        </h3>
+                        <p>
+                            Taken together, the insights from our OBGYN clinician, economics lecturers, and child-free couple show that reversing Selangor’s birth rate decline requires more than one-off cash incentives. Affordable family-sized housing, accessible workplace childcare, reproductive healthcare support, and flexible work cultures will determine whether young Selangorians feel empowered to start families in the decades ahead.
+                        </p>
                     </div>
                 </article>
 
@@ -580,30 +622,30 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 3: VIDEO EPISODES (3 PERSPECTIVE SECTIONS)            -->
+        <!-- TAB 3: VIDEO EPISODES (ONLY 3 INTERVIEW EPISODES)         -->
         <!-- ========================================================= -->
         <section id="tab-panel-episodes" class="tab-panel hidden pb-12">
             <div class="editorial-double-rule mb-4"></div>
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
                 <div>
                     <span class="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#d9778b]">
-                        INTERVIEW SERIES &bull; THREE PERSPECTIVES
+                        DOCUMENTARY INTERVIEW SERIES &bull; 3 EPISODES
                     </span>
                     <h2 class="font-masthead text-3xl sm:text-4xl uppercase tracking-tight mt-1">
-                        Video Episodes: Doctors, Economists & The Public
+                        Video Episodes: Health, Economy & Experience
                     </h2>
                 </div>
-                <span class="font-sans text-xs text-gray-500">Select any interview card across the three sections to screen</span>
+                <span class="font-sans text-xs text-gray-500">Select any of the three interview episodes below to screen</span>
             </div>
 
             <!-- Main Screening Theater -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 border border-[#3b6e8c]/50 dark:border-[#82b8d9]/40 p-4 sm:p-6 bg-gradient-to-br from-[#3b6e8c]/[0.04] to-[#d9778b]/[0.05] dark:bg-neutral-900 rounded-sm mb-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 border border-[#3b6e8c]/50 dark:border-[#82b8d9]/40 p-4 sm:p-6 bg-gradient-to-br from-[#3b6e8c]/[0.04] to-[#d9778b]/[0.05] dark:bg-neutral-900 rounded-sm mb-8">
                 <div class="lg:col-span-8">
                     <div id="episodePlayerBox" class="relative aspect-video bg-black rounded-xs overflow-hidden flex items-center justify-center group">
                         <img id="episodePoster" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1100&q=85" alt="Episode screening preview" class="w-full h-full object-cover opacity-75 grayscale">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-between p-5 text-white">
                             <div class="flex items-center justify-between">
-                                <span id="episodeBadge" class="font-sans text-[10px] font-bold uppercase tracking-widest bg-[#d9778b] text-white px-2.5 py-1">MEDICAL DOCTORS &bull; INTERVIEW 01</span>
+                                <span id="episodeBadge" class="font-sans text-[10px] font-bold uppercase tracking-widest bg-[#d9778b] text-white px-2.5 py-1">EPISODE 01 &bull; HEALTH (OBGYN)</span>
                                 <span class="font-mono text-xs bg-[#3b6e8c]/85 px-2 py-1 border border-white/20">HD 1080P &bull; SUBTITLED</span>
                             </div>
                             <div class="flex flex-col items-center text-center my-auto">
@@ -620,109 +662,64 @@
                 </div>
                 <div class="lg:col-span-4 flex flex-col justify-between">
                     <div>
-                        <span id="episodeLocation" class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#d9778b]">SECTION I &bull; MEDICAL DOCTORS</span>
+                        <span id="episodeLocation" class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#d9778b]">TOPIC 01 &bull; HEALTH PERSPECTIVE</span>
                         <h3 id="episodeTitle" class="font-serif font-bold text-2xl leading-snug mt-1">
-                            O&G Clinicians: Delayed First Pregnancies in Selangor
+                            Health: OBGYN Insights on Delayed Parenthood in Selangor
                         </h3>
                         <p id="episodeSynopsis" class="font-serif text-sm text-gray-700 dark:text-gray-300 mt-3 leading-relaxed">
-                            Obstetricians and fertility specialists across Shah Alam and Petaling Jaya discuss rising maternal age, clinical fertility trends, and what changing maternity ward numbers reveal.
+                            An Obstetrics & Gynaecology (OBGYN) specialist explains how later marriages, rising maternal age, and urban lifestyle stress are shaping fertility and family planning across Selangor.
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-gray-200 dark:border-neutral-800 space-y-2 font-sans text-xs">
-                        <div class="flex justify-between"><span class="text-gray-500">Interviewee / Focus:</span><span id="episodeCrew" class="font-semibold text-[#3b6e8c] dark:text-[#82b8d9]">Hospital & Clinic O&G Specialists</span></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Interviewee:</span><span id="episodeCrew" class="font-semibold text-[#3b6e8c] dark:text-[#82b8d9]">OBGYN Specialist (Selangor)</span></div>
                         <div class="flex justify-between"><span class="text-gray-500">Release Year:</span><span class="font-semibold">Est. 2026</span></div>
+                        <button type="button" id="episodeReportLinkBtn" onclick="jumpToReportSection('rep-sec-2')" class="mt-3 w-full border border-[#3b6e8c] text-[#3b6e8c] dark:text-[#82b8d9] py-2 font-bold uppercase tracking-wider rounded-sm hover:bg-[#3b6e8c] hover:text-white transition">
+                            Read Matching Report Section »
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- THREE PERSPECTIVE SECTIONS -->
-            <div class="space-y-8">
-                <!-- Section I: Medical Doctors -->
-                <div class="border border-[#d9778b]/40 p-4 sm:p-5 bg-[#d9778b]/[0.03] rounded-sm">
-                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#d9778b]/25">
-                        <div>
-                            <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#d9778b]">SECTION I</span>
-                            <h3 class="font-masthead text-2xl uppercase tracking-tight">Medical Doctors & Healthcare Specialists</h3>
-                        </div>
-                        <span class="font-sans text-[11px] text-gray-500 hidden sm:inline">Clinical & Maternal Health Perspectives</span>
+            <!-- 3-Episode Selector Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Episode 1: Health (OBGYN) -->
+                <button type="button" onclick="selectEpisode(0)" id="ep-card-0" class="ep-card text-left border-2 border-[#d9778b] p-4 rounded-sm transition bg-[#d9778b]/[0.05] dark:bg-neutral-900 flex flex-col justify-between">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80" alt="Episode 1 OBGYN" class="w-full h-36 object-cover grayscale rounded-xs mb-3">
+                        <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#d9778b]">EPISODE 01 &bull; HEALTH</span>
+                        <h4 class="font-serif font-bold text-base mt-1">Health: OBGYN Specialist on Delayed First Pregnancies</h4>
+                        <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">
+                            Clinical perspectives on maternal age, fertility timelines, and reproductive health in Selangor.
+                        </p>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <button type="button" onclick="selectEpisode('doctor', 0)" id="ep-card-doctor-0" class="ep-card text-left border-2 border-[#3b6e8c] dark:border-[#82b8d9] p-3.5 rounded-sm transition bg-white dark:bg-[#141414] flex gap-3.5 items-center">
-                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=400&q=80" alt="O&G Specialist Interview" class="w-24 h-20 object-cover grayscale shrink-0 rounded-xs">
-                            <div>
-                                <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#d9778b]">DOCTOR INTERVIEW 01 &bull; 06:45</span>
-                                <h4 class="font-serif font-bold text-sm mt-0.5">O&G Clinicians: Delayed First Pregnancies in Selangor</h4>
-                                <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-1 line-clamp-2">Hospital specialists explain how later marriages affect maternal health and family size.</p>
-                            </div>
-                        </button>
-                        <button type="button" onclick="selectEpisode('doctor', 1)" id="ep-card-doctor-1" class="ep-card text-left border border-gray-300 dark:border-neutral-700 p-3.5 rounded-sm hover:border-[#d9778b] transition bg-white dark:bg-[#141414] flex gap-3.5 items-center">
-                            <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=400&q=80" alt="Fertility Clinic Interview" class="w-24 h-20 object-cover grayscale shrink-0 rounded-xs">
-                            <div>
-                                <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#82b8d9]">DOCTOR INTERVIEW 02 &bull; 05:50</span>
-                                <h4 class="font-serif font-bold text-sm mt-0.5">Fertility & Stress: Urban Lifestyle Factors</h4>
-                                <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-1 line-clamp-2">How work burnout, sleep deficits, and reproductive consultations are rising in Klang Valley.</p>
-                            </div>
-                        </button>
-                    </div>
-                </div>
+                    <span class="font-sans text-[10px] font-bold uppercase tracking-wider text-[#d9778b] mt-3 block">Interviewee: OBGYN Specialist</span>
+                </button>
 
-                <!-- Section II: Economists -->
-                <div class="border border-[#3b6e8c]/40 p-4 sm:p-5 bg-[#3b6e8c]/[0.03] rounded-sm">
-                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#3b6e8c]/25">
-                        <div>
-                            <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#82b8d9]">SECTION II</span>
-                            <h3 class="font-masthead text-2xl uppercase tracking-tight">Economists & Demographic Researchers</h3>
-                        </div>
-                        <span class="font-sans text-[11px] text-gray-500 hidden sm:inline">Housing, Wages & Workforce Projections</span>
+                <!-- Episode 2: Economy (Economics Lecturers) -->
+                <button type="button" onclick="selectEpisode(1)" id="ep-card-1" class="ep-card text-left border border-gray-300 dark:border-neutral-700 p-4 rounded-sm hover:border-[#3b6e8c] transition bg-white dark:bg-[#141414] flex flex-col justify-between">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Episode 2 Economics Lecturers" class="w-full h-36 object-cover grayscale rounded-xs mb-3">
+                        <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#82b8d9]">EPISODE 02 &bull; ECONOMY</span>
+                        <h4 class="font-serif font-bold text-base mt-1">Economy: Economics Lecturers on Housing & Childcare</h4>
+                        <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">
+                            Academic analysis of Klang Valley living costs, wage gaps, and the economic cost of raising children.
+                        </p>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <button type="button" onclick="selectEpisode('economist', 0)" id="ep-card-economist-0" class="ep-card text-left border border-gray-300 dark:border-neutral-700 p-3.5 rounded-sm hover:border-[#3b6e8c] transition bg-white dark:bg-[#141414] flex gap-3.5 items-center">
-                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Economist Interview 1" class="w-24 h-20 object-cover grayscale shrink-0 rounded-xs">
-                            <div>
-                                <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#82b8d9]">ECONOMIST INTERVIEW 01 &bull; 08:15</span>
-                                <h4 class="font-serif font-bold text-sm mt-0.5">The Economics of the 1.5 Replacement Deficit</h4>
-                                <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-1 line-clamp-2">Prof. Noraini Hashim breaks down what shrinking birth cohorts mean for Selangor's 2040 workforce.</p>
-                            </div>
-                        </button>
-                        <button type="button" onclick="selectEpisode('economist', 1)" id="ep-card-economist-1" class="ep-card text-left border border-gray-300 dark:border-neutral-700 p-3.5 rounded-sm hover:border-[#3b6e8c] transition bg-white dark:bg-[#141414] flex gap-3.5 items-center">
-                            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=400&q=80" alt="Economist Interview 2" class="w-24 h-20 object-cover grayscale shrink-0 rounded-xs">
-                            <div>
-                                <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#d9778b]">ECONOMIST INTERVIEW 02 &bull; 07:30</span>
-                                <h4 class="font-serif font-bold text-sm mt-0.5">Housing Footprints & Childcare Subsidy Gaps</h4>
-                                <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-1 line-clamp-2">Why RM520,000 starter apartments and RM1,400 taska fees act as an economic brake on second children.</p>
-                            </div>
-                        </button>
-                    </div>
-                </div>
+                    <span class="font-sans text-[10px] font-bold uppercase tracking-wider text-[#3b6e8c] dark:text-[#82b8d9] mt-3 block">Interviewees: Economics Lecturers</span>
+                </button>
 
-                <!-- Section III: General Public -->
-                <div class="border border-[#d9778b]/40 p-4 sm:p-5 bg-[#d9778b]/[0.03] rounded-sm">
-                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#d9778b]/25">
-                        <div>
-                            <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#d9778b]">SECTION III</span>
-                            <h3 class="font-masthead text-2xl uppercase tracking-tight">General Public & Selangor Families</h3>
-                        </div>
-                        <span class="font-sans text-[11px] text-gray-500 hidden sm:inline">Everyday Voices from Shah Alam, Petaling & Klang</span>
+                <!-- Episode 3: Experience (Child-Free Married Couple) -->
+                <button type="button" onclick="selectEpisode(2)" id="ep-card-2" class="ep-card text-left border border-gray-300 dark:border-neutral-700 p-4 rounded-sm hover:border-[#d9778b] transition bg-white dark:bg-[#141414] flex flex-col justify-between">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80" alt="Episode 3 Child-Free Couple" class="w-full h-36 object-cover grayscale rounded-xs mb-3">
+                        <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#d9778b]">EPISODE 03 &bull; EXPERIENCE</span>
+                        <h4 class="font-serif font-bold text-base mt-1">Experience: A Selangor Couple Choosing to Be Child-Free</h4>
+                        <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">
+                            An honest conversation with a married couple on why they intentionally chose a child-free marriage.
+                        </p>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <button type="button" onclick="selectEpisode('public', 0)" id="ep-card-public-0" class="ep-card text-left border border-gray-300 dark:border-neutral-700 p-3.5 rounded-sm hover:border-[#d9778b] transition bg-white dark:bg-[#141414] flex gap-3.5 items-center">
-                            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=400&q=80" alt="Public Interview 1" class="w-24 h-20 object-cover grayscale shrink-0 rounded-xs">
-                            <div>
-                                <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#d9778b]">PUBLIC VOICES 01 &bull; 08:42</span>
-                                <h4 class="font-serif font-bold text-sm mt-0.5">Young Parents in Shah Alam: "One Child Is Enough"</h4>
-                                <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-1 line-clamp-2">Dual-income couples open up their monthly household budgets and daily childcare routines.</p>
-                            </div>
-                        </button>
-                        <button type="button" onclick="selectEpisode('public', 1)" id="ep-card-public-1" class="ep-card text-left border border-gray-300 dark:border-neutral-700 p-3.5 rounded-sm hover:border-[#d9778b] transition bg-white dark:bg-[#141414] flex gap-3.5 items-center">
-                            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=400&q=80" alt="Public Interview 2" class="w-24 h-20 object-cover grayscale shrink-0 rounded-xs">
-                            <div>
-                                <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#82b8d9]">PUBLIC VOICES 02 &bull; 07:10</span>
-                                <h4 class="font-serif font-bold text-sm mt-0.5">Unmarried Youth in Subang & Klang: Why We Wait</h4>
-                                <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-1 line-clamp-2">Twenty-somethings share candid views on entry-level wages, student loans, and readiness for parenthood.</p>
-                            </div>
-                        </button>
-                    </div>
-                </div>
+                    <span class="font-sans text-[10px] font-bold uppercase tracking-wider text-[#d9778b] mt-3 block">Interviewees: Child-Free Married Couple</span>
+                </button>
             </div>
         </section>
 
@@ -935,6 +932,122 @@
         </section>
 
         <!-- ========================================================= -->
+        <!-- TAB 5: ABOUT THE TEAM (5 STUDENT JOURNALISTS)             -->
+        <!-- ========================================================= -->
+        <section id="tab-panel-team" class="tab-panel hidden pb-12">
+            <div class="editorial-double-rule mb-4"></div>
+            <div class="max-w-3xl mx-auto text-center mb-8 p-5 rounded-sm bg-gradient-to-r from-[#3b6e8c]/[0.06] via-[#d9778b]/[0.07] to-[#3b6e8c]/[0.06] border border-[#3b6e8c]/30">
+                <span class="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#d9778b]">
+                    MASTHEAD CREDITS &bull; STUDENT INVESTIGATIVE DESK
+                </span>
+                <h2 class="font-masthead text-3xl sm:text-4xl uppercase tracking-tight mt-1.5">
+                    About the Team
+                </h2>
+                <p class="font-serif italic text-sm sm:text-base text-gray-700 dark:text-gray-300 mt-2">
+                    <em>The Student Wire</em> is produced by a five-member student investigative journalism team based in Selangor, combining field interviews, multimedia storytelling, and demographic data analysis.
+                </p>
+            </div>
+
+            <!-- 5 Team Members Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                <!-- Member 1 -->
+                <div class="border border-[#d9778b]/50 bg-[#d9778b]/[0.05] dark:bg-neutral-900 p-4 rounded-sm flex flex-col justify-between text-center">
+                    <div>
+                        <div class="w-20 h-20 mx-auto mb-3 rounded-full overflow-hidden border-2 border-[#d9778b] bg-gray-200">
+                            <img src="https://placehold.co/200x200/d9778b/ffffff?text=01" alt="Team Member 1" class="w-full h-full object-cover">
+                        </div>
+                        <span class="font-sans text-[9px] font-bold uppercase tracking-widest bg-[#d9778b] text-white px-2 py-0.5 rounded-xs">
+                            EDITOR & PRODUCER
+                        </span>
+                        <h3 class="font-serif font-bold text-base mt-2">Team Member 01</h3>
+                        <p class="font-sans text-[10px] uppercase tracking-wider text-[#3b6e8c] dark:text-[#82b8d9] font-semibold mt-0.5">
+                            News Package & Direction
+                        </p>
+                        <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
+                            Led editorial direction, storyboarded the flagship news package, and coordinated interviews across Selangor.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="border border-[#3b6e8c]/50 bg-[#3b6e8c]/[0.05] dark:bg-neutral-900 p-4 rounded-sm flex flex-col justify-between text-center">
+                    <div>
+                        <div class="w-20 h-20 mx-auto mb-3 rounded-full overflow-hidden border-2 border-[#3b6e8c] bg-gray-200">
+                            <img src="https://placehold.co/200x200/3b6e8c/ffffff?text=02" alt="Team Member 2" class="w-full h-full object-cover">
+                        </div>
+                        <span class="font-sans text-[9px] font-bold uppercase tracking-widest bg-[#3b6e8c] text-white px-2 py-0.5 rounded-xs">
+                            LEAD WRITER
+                        </span>
+                        <h3 class="font-serif font-bold text-base mt-2">Team Member 02</h3>
+                        <p class="font-sans text-[10px] uppercase tracking-wider text-[#d9778b] font-semibold mt-0.5">
+                            Investigative Written Report
+                        </p>
+                        <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
+                            Authored the long-form written report, synthesizing medical, economic, and personal interview findings.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="border border-[#d9778b]/50 bg-[#d9778b]/[0.05] dark:bg-neutral-900 p-4 rounded-sm flex flex-col justify-between text-center">
+                    <div>
+                        <div class="w-20 h-20 mx-auto mb-3 rounded-full overflow-hidden border-2 border-[#d9778b] bg-gray-200">
+                            <img src="https://placehold.co/200x200/d9778b/ffffff?text=03" alt="Team Member 3" class="w-full h-full object-cover">
+                        </div>
+                        <span class="font-sans text-[9px] font-bold uppercase tracking-widest bg-[#d9778b] text-white px-2 py-0.5 rounded-xs">
+                            VIDEOGRAPHER & EDITOR
+                        </span>
+                        <h3 class="font-serif font-bold text-base mt-2">Team Member 03</h3>
+                        <p class="font-sans text-[10px] uppercase tracking-wider text-[#3b6e8c] dark:text-[#82b8d9] font-semibold mt-0.5">
+                            Documentary Episodes
+                        </p>
+                        <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
+                            Filmed and edited the three video interview episodes featuring the OBGYN, economics lecturers, and couple.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="border border-[#3b6e8c]/50 bg-[#3b6e8c]/[0.05] dark:bg-neutral-900 p-4 rounded-sm flex flex-col justify-between text-center">
+                    <div>
+                        <div class="w-20 h-20 mx-auto mb-3 rounded-full overflow-hidden border-2 border-[#3b6e8c] bg-gray-200">
+                            <img src="https://placehold.co/200x200/3b6e8c/ffffff?text=04" alt="Team Member 4" class="w-full h-full object-cover">
+                        </div>
+                        <span class="font-sans text-[9px] font-bold uppercase tracking-widest bg-[#3b6e8c] text-white px-2 py-0.5 rounded-xs">
+                            MOTION & AI GRAPHICS
+                        </span>
+                        <h3 class="font-serif font-bold text-base mt-2">Team Member 04</h3>
+                        <p class="font-sans text-[10px] uppercase tracking-wider text-[#d9778b] font-semibold mt-0.5">
+                            Data Visualization
+                        </p>
+                        <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
+                            Produced the AI data motion graphic video and translated Selangor fertility statistics into visual storytelling.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Member 5 -->
+                <div class="border border-[#d9778b]/50 bg-[#d9778b]/[0.05] dark:bg-neutral-900 p-4 rounded-sm flex flex-col justify-between text-center">
+                    <div>
+                        <div class="w-20 h-20 mx-auto mb-3 rounded-full overflow-hidden border-2 border-[#d9778b] bg-gray-200">
+                            <img src="https://placehold.co/200x200/d9778b/ffffff?text=05" alt="Team Member 5" class="w-full h-full object-cover">
+                        </div>
+                        <span class="font-sans text-[9px] font-bold uppercase tracking-widest bg-[#d9778b] text-white px-2 py-0.5 rounded-xs">
+                            RESEARCH & WEB DESK
+                        </span>
+                        <h3 class="font-serif font-bold text-base mt-2">Team Member 05</h3>
+                        <p class="font-sans text-[10px] uppercase tracking-wider text-[#3b6e8c] dark:text-[#82b8d9] font-semibold mt-0.5">
+                            Fact-Checking & Digital
+                        </p>
+                        <p class="font-serif text-xs text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
+                            Compiled DOSM and district data citations, verified sources, and managed the digital broadsheet publication.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
         <!-- BROADSHEET FOOTER                                         -->
         <!-- ========================================================= -->
         <footer class="border-t-2 border-[#3b6e8c] py-8 mt-6 bg-gradient-to-r from-[#3b6e8c]/[0.05] via-transparent to-[#d9778b]/[0.05] px-2 rounded-b-sm">
@@ -949,11 +1062,12 @@
                         Investigating Declining Birth Rates in Selangor &bull; Est. 2026
                     </p>
                 </div>
-                <div class="flex flex-wrap justify-center gap-5 font-sans text-[11px] uppercase tracking-wider font-bold">
+                <div class="flex flex-wrap justify-center gap-4 sm:gap-5 font-sans text-[11px] uppercase tracking-wider font-bold">
                     <button onclick="switchTab('intro')" class="text-[#3b6e8c] dark:text-[#82b8d9] hover:text-[#d9778b] transition">01. Introduction</button>
                     <button onclick="switchTab('report')" class="text-[#d9778b] hover:text-[#3b6e8c] transition">02. Written Report</button>
                     <button onclick="switchTab('episodes')" class="text-[#3b6e8c] dark:text-[#82b8d9] hover:text-[#d9778b] transition">03. Video Episodes</button>
                     <button onclick="switchTab('interactive')" class="text-[#d9778b] hover:text-[#3b6e8c] transition">04. Interactive Data Lab</button>
+                    <button onclick="switchTab('team')" class="text-[#3b6e8c] dark:text-[#82b8d9] hover:text-[#d9778b] transition">05. About the Team</button>
                 </div>
             </div>
         </footer>
@@ -990,25 +1104,18 @@
     <!-- ========================================================= -->
     <script>
         // =============================================================
-        // 1. TAB SWITCHING & EDITION DIRECTORY
+        // 1. TOP UTILITY BAR & DRAWER CONTROLS
         // =============================================================
-        function switchTab(tabKey) {
-            const panels = ['intro', 'report', 'episodes', 'interactive'];
-            panels.forEach(key => {
-                const panel = document.getElementById(`tab-panel-${key}`);
-                const btn = document.getElementById(`tab-btn-${key}`);
-                if (!panel || !btn) return;
-                if (key === tabKey) {
-                    panel.classList.remove('hidden');
-                    btn.classList.remove('border-transparent', 'text-[#3b6e8c]', 'dark:text-[#82b8d9]');
-                    btn.classList.add('border-[#d9778b]', 'text-[#b85368]', 'dark:border-[#e895a7]', 'dark:text-[#e895a7]');
-                } else {
-                    panel.classList.add('hidden');
-                    btn.classList.remove('border-[#d9778b]', 'text-[#b85368]', 'dark:border-[#e895a7]', 'dark:text-[#e895a7]');
-                    btn.classList.add('border-transparent', 'text-[#3b6e8c]', 'dark:text-[#82b8d9]');
-                }
-            });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            const label = document.getElementById('toastMessage');
+            if (!banner || !label) return;
+            label.textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 2800);
         }
 
         function toggleIndexDrawer() {
@@ -1016,28 +1123,29 @@
             if (drawer) drawer.classList.toggle('hidden');
         }
 
-        function jumpToReportSection(sectionId) {
-            switchTab('report');
-            setTimeout(() => {
-                const target = document.getElementById(sectionId);
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 80);
-        }
-
-        // =============================================================
-        // 2. THEME TOGGLE, SEARCH & SHARE LINK
-        // =============================================================
         function toggleTheme() {
             const isDark = document.documentElement.classList.toggle('dark');
-            showToast(isDark ? 'Switched to Dark Ink Newsprint.' : 'Switched to Classic Light Newsprint.');
+            showToast(isDark ? 'Dark Ink Newsprint Enabled' : 'Classic Light Newsprint Enabled');
+        }
+
+        function toggleSearchBar() {
+            const drawer = document.getElementById('searchDrawer');
+            if (!drawer) return;
+            drawer.classList.toggle('hidden');
+            if (!drawer.classList.contains('hidden')) {
+                const input = document.getElementById('searchInput');
+                if (input) input.focus();
+            }
         }
 
         function copyEditionLink() {
             const url = window.location.href;
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(url).then(() => {
-                    showToast('Edition link copied to clipboard.');
-                }).catch(() => fallbackCopy(url));
+                    showToast('Edition link copied to clipboard!');
+                }).catch(() => {
+                    fallbackCopy(url);
+                });
             } else {
                 fallbackCopy(url);
             }
@@ -1048,117 +1156,132 @@
             temp.value = text;
             document.body.appendChild(temp);
             temp.select();
-            try {
-                document.execCommand('copy');
-                showToast('Edition link copied to clipboard.');
-            } catch (e) {
-                showToast('Ready to share: ' + text);
-            }
+            document.execCommand('copy');
             document.body.removeChild(temp);
-        }
-
-        function showToast(msg) {
-            const banner = document.getElementById('toastBanner');
-            const label = document.getElementById('toastMessage');
-            if (!banner || !label) return;
-            label.textContent = msg;
-            banner.classList.remove('hidden');
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => banner.classList.add('hidden'), 3000);
+            showToast('Edition link copied to clipboard!');
         }
 
         // =============================================================
-        // 3. SEARCH INVESTIGATION ACROSS ALL TABS
+        // 2. TAB SWITCHING & DEEP-LINK NAVIGATION
+        // =============================================================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            const activePanel = document.getElementById(`tab-panel-${tabId}`);
+            if (activePanel) activePanel.classList.remove('hidden');
+
+            document.querySelectorAll('.tab-nav-btn').forEach(btn => {
+                btn.className = 'tab-nav-btn pb-1.5 border-b-2 border-transparent text-[#3b6e8c] dark:text-[#82b8d9] hover:text-[#d9778b] transition cursor-pointer';
+            });
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = 'tab-nav-btn pb-1.5 border-b-2 border-[#d9778b] text-[#b85368] dark:border-[#e895a7] dark:text-[#e895a7] transition cursor-pointer';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function jumpToReportSection(sectionId) {
+            switchTab('report');
+            setTimeout(() => {
+                const target = document.getElementById(sectionId);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 80);
+        }
+
+        function openEpisodeDirect(episodeIndex) {
+            switchTab('episodes');
+            selectEpisode(episodeIndex);
+        }
+
+        // =============================================================
+        // 3. LIVE INVESTIGATION SEARCH
         // =============================================================
         const searchIndex = [
-            { title: 'Introduction: Empty Cradles in Malaysia’s Economic Engine & News Package', tab: 'intro', tag: '01. Intro' },
-            { title: 'Section I: The Replacement Deficit (1.5 Births Per Woman)', tab: 'report', sectionId: 'rep-sec-1', tag: 'Report Sec. I' },
-            { title: 'Section II: The Two-Bedroom Housing Trap (RM520,000)', tab: 'report', sectionId: 'rep-sec-2', tag: 'Report Sec. II' },
-            { title: 'Section III: RM1,400/Month Infant Care & 38% Income Load', tab: 'report', sectionId: 'rep-sec-3', tag: 'Report Sec. III' },
-            { title: 'Video Episodes — Section I: Medical Doctors & O&G Specialists', tab: 'episodes', epGroup: 'doctor', epIndex: 0, tag: '03. Doctors' },
-            { title: 'Video Episodes — Section II: Economists & Researchers', tab: 'episodes', epGroup: 'economist', epIndex: 0, tag: '03. Economists' },
-            { title: 'Video Episodes — Section III: General Public & Selangor Families', tab: 'episodes', epGroup: 'public', epIndex: 0, tag: '03. Public' },
-            { title: 'Interactive Data Lab: AI Data Motion Graphic & 9 Districts', tab: 'interactive', tag: '04. Data Lab' }
+            { title: 'Special News Package: Selangor’s Shrinking Cradles', desc: 'Main broadcast feature on the 1.5 birth rate.', action: () => switchTab('intro') },
+            { title: 'Health Brief & Episode 01: OBGYN Specialist', desc: 'Clinical insights on delayed first pregnancies in Selangor.', action: () => openEpisodeDirect(0) },
+            { title: 'Economy Brief & Episode 02: Economics Lecturers', desc: 'Housing prices, wage gaps, and RM1,400 taska costs.', action: () => openEpisodeDirect(1) },
+            { title: 'Experience Brief & Episode 03: Child-Free Married Couple', desc: 'Personal perspective on choosing a child-free marriage.', action: () => openEpisodeDirect(2) },
+            { title: 'Written Report: Health, Economics & Choice', desc: 'Unified investigative report with interactive [DATA] citations.', action: () => switchTab('report') },
+            { title: 'Interactive Data Lab: AI Motion Graphic & Simulators', desc: 'Family budget stress-test and 9-district Selangor explorer.', action: () => switchTab('interactive') },
+            { title: 'About the Team: 5 Student Journalists', desc: 'Meet the editorial, video, motion graphic, and research crew.', action: () => switchTab('team') }
         ];
 
-        function toggleSearchBar() {
-            const drawer = document.getElementById('searchDrawer');
-            if (!drawer) return;
-            drawer.classList.toggle('hidden');
-            if (!drawer.classList.contains('hidden')) {
-                document.getElementById('searchInput').focus();
-            }
-        }
-
         function performSearch() {
-            const q = document.getElementById('searchInput').value.trim().toLowerCase();
-            const list = document.getElementById('searchResultsList');
+            const input = document.getElementById('searchInput');
+            const resultsBox = document.getElementById('searchResultsList');
+            if (!input || !resultsBox) return;
+            const q = input.value.trim().toLowerCase();
             if (!q) {
-                list.classList.add('hidden');
-                list.innerHTML = '';
+                resultsBox.classList.add('hidden');
+                resultsBox.innerHTML = '';
                 return;
             }
-            const matches = searchIndex.filter(item => item.title.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q));
-            list.classList.remove('hidden');
+            const matches = searchIndex.filter(item =>
+                item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+            );
+            resultsBox.classList.remove('hidden');
             if (matches.length === 0) {
-                list.innerHTML = `<p class="font-sans text-xs text-gray-500">No matching sections found for "${q}".</p>`;
+                resultsBox.innerHTML = `<p class="font-sans text-xs text-gray-500 py-1">No matching sections found for "${q}".</p>`;
                 return;
             }
-            list.innerHTML = matches.map((m, idx) => `
-                <button type="button" onclick="openSearchResult(${idx}, '${q}')" class="w-full text-left p-2.5 bg-white dark:bg-neutral-800 border border-gray-200 dark:border-neutral-700 hover:border-[#d9778b] rounded-sm flex justify-between items-center font-sans text-xs">
-                    <span class="font-semibold">${m.title}</span>
-                    <span class="text-[10px] uppercase tracking-wider bg-[#3b6e8c] text-white px-2 py-0.5">${m.tag}</span>
+            resultsBox.innerHTML = matches.map((m, idx) => `
+                <button type="button" onclick="triggerSearchItem(${searchIndex.indexOf(m)})" class="w-full text-left p-2.5 bg-white dark:bg-neutral-800 border border-[#3b6e8c]/30 hover:border-[#d9778b] rounded-sm flex items-center justify-between gap-2">
+                    <div>
+                        <span class="font-serif font-bold text-xs block">${m.title}</span>
+                        <span class="font-sans text-[11px] text-gray-500">${m.desc}</span>
+                    </div>
+                    <span class="font-sans text-[10px] font-bold uppercase text-[#d9778b] shrink-0">Open »</span>
                 </button>
             `).join('');
         }
 
-        function openSearchResult(matchIndex, q) {
-            const matches = searchIndex.filter(item => item.title.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q));
-            const item = matches[matchIndex];
-            if (!item) return;
-            switchTab(item.tab);
-            if (item.sectionId) {
-                setTimeout(() => {
-                    const el = document.getElementById(item.sectionId);
-                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 80);
-            } else if (item.epGroup) {
-                setTimeout(() => selectEpisode(item.epGroup, item.epIndex || 0), 80);
+        function triggerSearchItem(idx) {
+            if (searchIndex[idx]) {
+                searchIndex[idx].action();
+                clearSearch();
+                const drawer = document.getElementById('searchDrawer');
+                if (drawer) drawer.classList.add('hidden');
             }
         }
 
         function clearSearch() {
-            document.getElementById('searchInput').value = '';
-            document.getElementById('searchResultsList').classList.add('hidden');
+            const input = document.getElementById('searchInput');
+            const resultsBox = document.getElementById('searchResultsList');
+            if (input) input.value = '';
+            if (resultsBox) {
+                resultsBox.innerHTML = '';
+                resultsBox.classList.add('hidden');
+            }
         }
 
         // =============================================================
-        // 4. WRITTEN REPORT EVIDENCE INSPECTOR
+        // 4. FLOATING EVIDENCE INSPECTOR ([DATA] TAGS IN REPORT)
         // =============================================================
         const evidenceBank = {
             tfr: {
-                tag: 'SOURCE #01',
+                tag: 'SOURCE #01 • TFR',
                 title: 'Selangor Total Fertility Rate: 1.5 Births',
-                body: 'Selangor\'s TFR has fallen below the 2.1 replacement rate for over a decade, driven by rapid urbanization in Petaling, Klang, and Hulu Langat.',
-                citation: 'DOSM Vital Statistics & Student Wire Demographic Projection (Est. 2026)'
-            },
-            housing: {
-                tag: 'SOURCE #02',
-                title: 'Starter Family Apartment Median: RM520,000',
-                body: 'Transit-adjacent 2-to-3 bedroom units in Petaling Jaya, Subang, and Puchong average RM520,000, requiring ~RM2,350/month in mortgage and maintenance.',
-                citation: 'NAPIC Selangor Residential Property Stock Report & Field Survey'
-            },
-            childcare: {
-                tag: 'SOURCE #03',
-                title: 'Registered Taska Cost: RM1,400 / Month',
-                body: 'Based on our audit of 35 registered early-childhood centers across Petaling and Hulu Langat, full-day infant care consumes 38% of a single entry-level income.',
-                citation: 'The Student Wire Childcare Fee Audit (35 Licensed Centers, 2026)'
+                body: 'Selangor’s TFR has fallen well below the 2.1 replacement threshold, driven by delayed marriage, urban living costs, and smaller desired family sizes in Petaling, Klang, and Hulu Langat.',
+                citation: 'Department of Statistics Malaysia (DOSM) & Student Wire Projection (Est. 2026)'
             },
             age: {
-                tag: 'SOURCE #04',
-                title: 'First-Birth Mean Maternal Age: 29.4 Years',
-                body: 'Later marriage ages, extended postgraduate study, and multi-hour daily commutes have pushed first-time parenthood nearly three years later than in 2010.',
-                citation: 'Selangor Maternal & Demographic Cohort Review (Est. 2026)'
+                tag: 'SOURCE #02 • MATERNAL AGE',
+                title: 'First-Time Mothers Mean Age: 29.4 Years',
+                body: 'OBGYN clinical observations and state vital statistics show women in Selangor are having their first child later—narrowing the biological window for second or third pregnancies.',
+                citation: 'Selangor OBGYN Clinical Interview & DOSM Vital Statistics (Est. 2026)'
+            },
+            housing: {
+                tag: 'SOURCE #03 • HOUSING',
+                title: 'Starter Family Units: RM520,000 Median',
+                body: 'Compact 850 sq ft apartments near Klang Valley rail and highway corridors absorb a major share of dual-income salaries before couples even budget for child-rearing.',
+                citation: 'National Property Information Centre (NAPIC) & Economics Lecturers Panel'
+            },
+            childcare: {
+                tag: 'SOURCE #04 • CHILDCARE',
+                title: 'Licensed Taska Fees: ~RM1,400 / Month',
+                body: 'Full-day infant care in urban Selangor averages RM1,250–RM1,550 per child, representing roughly 38% of a median single earner’s net monthly income.',
+                citation: 'Selangor Early Childhood Care Survey & Economics Desk Audit (Est. 2026)'
             }
         };
 
@@ -1176,75 +1299,125 @@
             const box = document.getElementById('evidenceInspector');
             if (box) {
                 box.classList.add('ring-2', 'ring-[#3b6e8c]');
-                setTimeout(() => box.classList.remove('ring-2', 'ring-[#3b6e8c]'), 550);
+                setTimeout(() => box.classList.remove('ring-2', 'ring-[#3b6e8c]'), 500);
             }
         }
 
         // =============================================================
-        // 5. VIDEO EPISODES THEATER (3 PERSPECTIVE SECTIONS)
+        // 4B. SPOKEN PULL-QUOTE AUDIO PLAYER (SIMULATED + REAL AUDIO READY)
         // =============================================================
-        const episodesBySection = {
-            doctor: [
-                {
-                    badge: 'MEDICAL DOCTORS • INTERVIEW 01 • 06:45',
-                    location: 'SECTION I • MEDICAL DOCTORS & O&G SPECIALISTS',
-                    title: 'O&G Clinicians: Delayed First Pregnancies in Selangor',
-                    synopsis: 'Obstetricians and fertility specialists across Shah Alam and Petaling Jaya discuss rising maternal age, clinical fertility trends, and what changing maternity ward numbers reveal.',
-                    crew: 'Hospital & Clinic O&G Specialists',
-                    poster: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1100&q=85'
-                },
-                {
-                    badge: 'MEDICAL DOCTORS • INTERVIEW 02 • 05:50',
-                    location: 'SECTION I • MEDICAL DOCTORS & REPRODUCTIVE HEALTH',
-                    title: 'Fertility & Stress: Urban Lifestyle Factors',
-                    synopsis: 'Medical practitioners examine how prolonged work stress, sleep deficits, and delayed family planning are driving higher fertility consultation rates in the Klang Valley.',
-                    crew: 'Reproductive Health Practitioners',
-                    poster: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1100&q=85'
+        let quoteAudioTimer = null;
+        let quoteAudioPlaying = false;
+        let quoteAudioSec = 0;
+        const quoteAudioDuration = 24; // 24-second placeholder clip
+
+        function formatAudioSeconds(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            const mins = String(Math.floor(s / 60)).padStart(2, '0');
+            const secs = String(s % 60).padStart(2, '0');
+            return `${mins}:${secs}`;
+        }
+
+        function updateQuoteAudioUI() {
+            const pct = Math.min(100, (quoteAudioSec / quoteAudioDuration) * 100);
+            const bar = document.getElementById('quoteAudioProgress');
+            const timeLabel = document.getElementById('quoteAudioTime');
+            const playIcon = document.getElementById('quoteAudioPlayIcon');
+            const pauseIcon = document.getElementById('quoteAudioPauseIcon');
+            if (bar) bar.style.width = `${pct}%`;
+            if (timeLabel) timeLabel.textContent = `${formatAudioSeconds(quoteAudioSec)} / ${formatAudioSeconds(quoteAudioDuration)}`;
+            if (playIcon && pauseIcon) {
+                playIcon.classList.toggle('hidden', quoteAudioPlaying);
+                pauseIcon.classList.toggle('hidden', !quoteAudioPlaying);
+            }
+        }
+
+        function toggleQuoteAudio() {
+            const audioEl = document.getElementById('quoteAudioElement');
+            // If a real audio file src is attached, play/pause the native <audio> element
+            if (audioEl && audioEl.getAttribute('src')) {
+                if (audioEl.paused) {
+                    audioEl.play();
+                    quoteAudioPlaying = true;
+                } else {
+                    audioEl.pause();
+                    quoteAudioPlaying = false;
                 }
-            ],
-            economist: [
-                {
-                    badge: 'ECONOMISTS • INTERVIEW 01 • 08:15',
-                    location: 'SECTION II • ECONOMISTS & DEMOGRAPHIC RESEARCHERS',
-                    title: 'The Economics of the 1.5 Replacement Deficit',
-                    synopsis: 'Demographer Prof. Noraini Hashim breaks down what shrinking birth cohorts mean for Selangor\'s future labor force, tax base, and eldercare ratio by 2040.',
-                    crew: 'Prof. Noraini Hashim & Policy Analysts',
-                    poster: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1100&q=85'
-                },
-                {
-                    badge: 'ECONOMISTS • INTERVIEW 02 • 07:30',
-                    location: 'SECTION II • URBAN & HOUSEHOLD ECONOMISTS',
-                    title: 'Housing Footprints & Childcare Subsidy Gaps',
-                    synopsis: 'Urban economists analyze how RM520,000 compact starter apartments and RM1,400 monthly taska fees act as a financial brake on having a second child.',
-                    crew: 'Klang Valley Urban Economics Desk',
-                    poster: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1100&q=85'
+                updateQuoteAudioUI();
+                return;
+            }
+
+            // Placeholder playback simulation when no MP3 src is attached yet
+            if (quoteAudioPlaying) {
+                clearInterval(quoteAudioTimer);
+                quoteAudioPlaying = false;
+                updateQuoteAudioUI();
+                return;
+            }
+
+            if (quoteAudioSec >= quoteAudioDuration) quoteAudioSec = 0;
+            quoteAudioPlaying = true;
+            updateQuoteAudioUI();
+
+            quoteAudioTimer = setInterval(() => {
+                quoteAudioSec += 0.25;
+                if (quoteAudioSec >= quoteAudioDuration) {
+                    quoteAudioSec = quoteAudioDuration;
+                    quoteAudioPlaying = false;
+                    clearInterval(quoteAudioTimer);
                 }
-            ],
-            public: [
-                {
-                    badge: 'GENERAL PUBLIC • VOICES 01 • 08:42',
-                    location: 'SECTION III • GENERAL PUBLIC & SELANGOR FAMILIES',
-                    title: 'Young Parents in Shah Alam: "One Child Is Enough"',
-                    synopsis: 'Dual-income couples in Shah Alam and Subang Jaya open up their monthly household budgets, revealing how mortgages, tolls, and infant care shape family size.',
-                    crew: 'Shah Alam & Subang Jaya Residents',
-                    poster: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1100&q=85'
-                },
-                {
-                    badge: 'GENERAL PUBLIC • VOICES 02 • 07:10',
-                    location: 'SECTION III • GENERAL PUBLIC & YOUNG ADULTS',
-                    title: 'Unmarried Youth in Subang & Klang: Why We Wait',
-                    synopsis: 'Young working adults in their twenties share candid perspectives on entry-level salaries, PTPTN loan repayments, and financial readiness before starting a family.',
-                    crew: 'Subang Jaya & Klang Youth Participants',
-                    poster: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1100&q=85'
-                }
-            ]
-        };
+                updateQuoteAudioUI();
+            }, 250);
+        }
+
+        function scrubQuoteAudio(event) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+            quoteAudioSec = ratio * quoteAudioDuration;
+            const audioEl = document.getElementById('quoteAudioElement');
+            if (audioEl && audioEl.getAttribute('src') && audioEl.duration) {
+                audioEl.currentTime = ratio * audioEl.duration;
+            }
+            updateQuoteAudioUI();
+        }
+
+        // =============================================================
+        // 5. VIDEO EPISODES THEATER (3 EPISODES: OBGYN, ECONOMY, COUPLE)
+        // =============================================================
+        const episodesData = [
+            {
+                badge: 'EPISODE 01 • HEALTH (OBGYN)',
+                location: 'TOPIC 01 • HEALTH PERSPECTIVE',
+                title: 'Health: OBGYN Insights on Delayed Parenthood in Selangor',
+                synopsis: 'An Obstetrics & Gynaecology (OBGYN) specialist explains how later marriages, rising maternal age, and urban lifestyle stress are shaping fertility and family planning across Selangor.',
+                crew: 'OBGYN Specialist (Selangor)',
+                reportSectionId: 'rep-sec-2',
+                poster: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1100&q=85'
+            },
+            {
+                badge: 'EPISODE 02 • ECONOMY (LECTURERS)',
+                location: 'TOPIC 02 • ECONOMIC PERSPECTIVE',
+                title: 'Economy: Economics Lecturers on Housing & Childcare Costs',
+                synopsis: 'University economics lecturers analyze how stagnant entry-level wages, RM520,000 starter apartments, and RM1,400 monthly childcare costs discourage Selangor couples from having larger families.',
+                crew: 'Economics Lecturers',
+                reportSectionId: 'rep-sec-3',
+                poster: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1100&q=85'
+            },
+            {
+                badge: 'EPISODE 03 • EXPERIENCE (CHILD-FREE COUPLE)',
+                location: 'TOPIC 03 • LIVED EXPERIENCE',
+                title: 'Experience: A Selangor Married Couple Choosing to Be Child-Free',
+                synopsis: 'A married couple in Selangor shares a candid look into their deliberate decision to remain child-free—weighing emotional readiness, financial autonomy, and changing societal norms.',
+                crew: 'Child-Free Married Couple',
+                reportSectionId: 'rep-sec-4',
+                poster: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1100&q=85'
+            }
+        ];
 
         let simPlayTimer = null;
-        function selectEpisode(group, index) {
-            const list = episodesBySection[group];
-            if (!list || !list[index]) return;
-            const ep = list[index];
+        function selectEpisode(index) {
+            const ep = episodesData[index];
+            if (!ep) return;
             clearInterval(simPlayTimer);
             document.getElementById('episodeBadge').textContent = ep.badge;
             document.getElementById('episodeLocation').textContent = ep.location;
@@ -1255,15 +1428,18 @@
             document.getElementById('episodeProgressBar').style.width = '0%';
             document.getElementById('playerStatusText').textContent = 'Click to Screen Interview Episode';
 
-            document.querySelectorAll('.ep-card').forEach(card => {
-                card.classList.remove('border-2', 'border-[#3b6e8c]', 'dark:border-[#82b8d9]');
-                card.classList.add('border', 'border-gray-300', 'dark:border-neutral-700');
-            });
-            const activeCard = document.getElementById(`ep-card-${group}-${index}`);
-            if (activeCard) {
-                activeCard.classList.remove('border', 'border-gray-300', 'dark:border-neutral-700');
-                activeCard.classList.add('border-2', 'border-[#3b6e8c]', 'dark:border-[#82b8d9]');
+            const repBtn = document.getElementById('episodeReportLinkBtn');
+            if (repBtn) {
+                repBtn.setAttribute('onclick', `jumpToReportSection('${ep.reportSectionId}')`);
             }
+
+            document.querySelectorAll('.ep-card').forEach((card, i) => {
+                if (i === index) {
+                    card.className = 'ep-card text-left border-2 border-[#d9778b] p-4 rounded-sm transition bg-[#d9778b]/[0.05] dark:bg-neutral-900 flex flex-col justify-between';
+                } else {
+                    card.className = 'ep-card text-left border border-gray-300 dark:border-neutral-700 p-4 rounded-sm hover:border-[#3b6e8c] transition bg-white dark:bg-[#141414] flex flex-col justify-between';
+                }
+            });
         }
 
         function togglePlaySimulation() {
@@ -1320,17 +1496,15 @@
         }
 
         // =============================================================
-        // 6. INTERACTIVE DATA LAB: BUDGET SIMULATOR & 9 DISTRICTS
+        // 6. INTERACTIVE DATA LAB: BUDGET SIMULATOR & 9-DISTRICT EXPLORER
         // =============================================================
-        let simKids = 1;
-        let simZone = 'urban';
+        let simKidsCount = 1;
+        let simZoneType = 'urban';
 
         function setSimKids(count) {
-            simKids = count;
-            [0, 1, 2, 3].forEach(n => {
-                const btn = document.getElementById(`kid-btn-${n}`);
-                if (!btn) return;
-                if (n === count) {
+            simKidsCount = count;
+            document.querySelectorAll('.kid-btn').forEach((btn, idx) => {
+                if (idx === count) {
                     btn.className = 'kid-btn py-2 border-2 border-[#d9778b] bg-[#d9778b] text-white font-bold rounded-sm';
                 } else {
                     btn.className = 'kid-btn py-2 border border-gray-300 dark:border-neutral-700 font-bold rounded-sm';
@@ -1340,7 +1514,7 @@
         }
 
         function setSimZone(zone) {
-            simZone = zone;
+            simZoneType = zone;
             const urbanBtn = document.getElementById('zone-btn-urban');
             const outerBtn = document.getElementById('zone-btn-outer');
             if (zone === 'urban') {
@@ -1354,13 +1528,15 @@
         }
 
         function updateBudgetSimulator() {
-            const income = parseInt(document.getElementById('simIncomeSlider').value, 10);
+            const slider = document.getElementById('simIncomeSlider');
+            if (!slider) return;
+            const income = parseInt(slider.value, 10);
             document.getElementById('simIncomeVal').textContent = `RM ${income.toLocaleString()}`;
 
-            const housing = simZone === 'urban' ? 2350 : 1550;
-            const perKidCost = simZone === 'urban' ? 1400 : 950;
-            const childcare = simKids * perKidCost;
-            const living = simZone === 'urban' ? 1950 : 1750;
+            const housing = simZoneType === 'urban' ? 2350 : 1650;
+            const perChildCost = simZoneType === 'urban' ? 1400 : 1050;
+            const childcare = simKidsCount * perChildCost;
+            const living = 1800 + (simKidsCount * 150);
             const surplus = income - (housing + childcare + living);
 
             document.getElementById('simHousingOut').textContent = `RM ${housing.toLocaleString()}`;
@@ -1369,46 +1545,49 @@
 
             const surplusEl = document.getElementById('simSurplusOut');
             const verdictEl = document.getElementById('simVerdictText');
-            if (surplus >= 0) {
+            if (surplus >= 1200) {
                 surplusEl.textContent = `+ RM ${surplus.toLocaleString()}`;
                 surplusEl.className = 'font-mono font-extrabold text-[#3b6e8c] dark:text-[#82b8d9]';
-                verdictEl.textContent = surplus < 1200
-                    ? 'Razor-thin buffer: Adding another child in this Selangor zone would likely push the household into a monthly deficit.'
-                    : 'Manageable margin: Household retains enough monthly buffer to absorb childcare and housing costs.';
+                verdictEl.textContent = 'Manageable buffer: Household retains enough monthly margin for emergency savings and child expenses.';
+            } else if (surplus >= 0) {
+                surplusEl.textContent = `+ RM ${surplus.toLocaleString()}`;
+                surplusEl.className = 'font-mono font-extrabold text-[#d9778b]';
+                verdictEl.textContent = 'Tight margin: Adding another child in this zone would push this household into a monthly deficit.';
             } else {
                 surplusEl.textContent = `- RM ${Math.abs(surplus).toLocaleString()}`;
-                surplusEl.className = 'font-mono font-extrabold text-[#d9778b]';
-                verdictEl.textContent = 'Monthly deficit: Fixed housing and childcare costs exceed net income, illustrating why couples delay or cap family size.';
+                surplusEl.className = 'font-mono font-extrabold text-red-600 dark:text-red-400';
+                verdictEl.textContent = 'Monthly deficit: Fixed housing and childcare expenses exceed combined net income.';
             }
         }
 
         const selangorDistricts = [
-            { name: 'Petaling', tier: 'Lowest TFR', tfr: '1.34', taska: 'RM 1,450', home: 'RM 540k', age: '30.1 yrs', note: 'Includes Petaling Jaya, Subang Jaya, and Shah Alam corridors. High commercial density and dual-income career tracks correlate with Selangor\'s lowest birth rate.' },
-            { name: 'Hulu Langat', tier: 'Urbanizing', tfr: '1.46', taska: 'RM 1,280', home: 'RM 460k', age: '29.5 yrs', note: 'Covers Kajang, Ampang, and Cheras. Rapid condominium growth and long commutes into KL weigh heavily on young families.' },
-            { name: 'Klang', tier: 'Industrial Hub', tfr: '1.52', taska: 'RM 1,150', home: 'RM 410k', age: '29.0 yrs', note: 'Port and logistics workforce hub where shift schedules and highway congestion shape childcare decisions.' },
-            { name: 'Gombak', tier: 'Suburban Belt', tfr: '1.55', taska: 'RM 1,220', home: 'RM 450k', age: '29.3 yrs', note: 'Covers Selayang and Rawang; popular with young families seeking slightly larger terrace homes outside central KL.' },
-            { name: 'Sepang', tier: 'Growth Corridor', tfr: '1.61', taska: 'RM 1,180', home: 'RM 430k', age: '28.9 yrs', note: 'Cyberjaya and KLIA corridor attracts young tech and aviation workers, though childcare capacity lags population growth.' },
-            { name: 'Kuala Langat', tier: 'Semi-Urban', tfr: '1.68', taska: 'RM 950', home: 'RM 340k', age: '28.4 yrs', note: 'Lower housing prices and stronger extended-family support networks sustain higher fertility than the Klang Valley core.' },
-            { name: 'Kuala Selangor', tier: 'Coastal / Rural', tfr: '1.74', taska: 'RM 880', home: 'RM 310k', age: '28.1 yrs', note: 'More affordable landed housing keeps family formation higher, though youth out-migration to Shah Alam remains steady.' },
-            { name: 'Hulu Selangor', tier: 'Northern Belt', tfr: '1.76', taska: 'RM 860', home: 'RM 295k', age: '28.0 yrs', note: 'Spacious housing options in Serendah and Batang Kali support larger households despite longer commutes.' },
-            { name: 'Sabak Bernam', tier: 'Highest TFR', tfr: '1.85', taska: 'RM 780', home: 'RM 250k', age: '27.6 yrs', note: 'Selangor\'s northern agricultural district maintains the state\'s highest fertility rate, though still below the 2.1 replacement level.' }
+            { name: 'Petaling District', badge: 'Lowest TFR', tfr: '1.34', taska: 'RM 1,450', home: 'RM 540k', age: '30.1 yrs', note: 'Includes Petaling Jaya, Subang Jaya, and Shah Alam corridors. High commercial density and dual-income career tracks correlate with Selangor\'s lowest birth rate.' },
+            { name: 'Hulu Langat', badge: 'Urban Spillover', tfr: '1.46', taska: 'RM 1,280', home: 'RM 460k', age: '29.5 yrs', note: 'Rapid residential growth in Kajang, Bangi, and Cheras has drawn young families, though long daily commutes strain work-family balance.' },
+            { name: 'Klang District', badge: 'Industrial Hub', tfr: '1.52', taska: 'RM 1,180', home: 'RM 420k', age: '29.0 yrs', note: 'Port and manufacturing employment supports steady household formation, yet rising apartment prices are slowing second-child transitions.' },
+            { name: 'Gombak', badge: 'Suburban Belt', tfr: '1.48', taska: 'RM 1,250', home: 'RM 475k', age: '29.4 yrs', note: 'Northern Klang Valley commuters face high transport and childcare overhead despite proximity to extended family networks.' },
+            { name: 'Sepang', badge: 'Young Commuters', tfr: '1.58', taska: 'RM 1,220', home: 'RM 450k', age: '28.9 yrs', note: 'Cyberjaya and Salak Tinggi attract younger tech and aviation workers, keeping fertility slightly above the urban core.' },
+            { name: 'Kuala Langat', badge: 'Transitional', tfr: '1.66', taska: 'RM 980', home: 'RM 360k', age: '28.3 yrs', note: 'Lower housing entry costs and larger landed floor plans ease space constraints for growing families.' },
+            { name: 'Kuala Selangor', badge: 'Semi-Rural', tfr: '1.74', taska: 'RM 890', home: 'RM 330k', age: '27.9 yrs', note: 'More affordable living costs and multi-generational family support help sustain higher fertility than central Selangor.' },
+            { name: 'Hulu Selangor', badge: 'Northern Belt', tfr: '1.79', taska: 'RM 850', home: 'RM 310k', age: '27.6 yrs', note: 'Lower childcare fees and spacious housing lessen the financial trade-offs reported in Petaling and Subang.' },
+            { name: 'Sabak Bernam', badge: 'Highest TFR', tfr: '1.92', taska: 'RM 780', home: 'RM 270k', age: '27.1 yrs', note: 'Selangor\'s northernmost agricultural district retains the state\'s highest fertility rate, though still below the 2.1 replacement mark.' }
         ];
 
         function initDistrictExplorer() {
             const grid = document.getElementById('districtButtonsGrid');
             if (!grid) return;
-            grid.innerHTML = selangorDistricts.map((d, i) => `
-                <button type="button" onclick="selectDistrict(${i})" id="dist-btn-${i}" class="dist-btn py-2 px-2 border rounded-sm font-bold text-center transition ${i === 0 ? 'border-2 border-[#3b6e8c] bg-[#3b6e8c] text-white' : 'border-gray-300 dark:border-neutral-700 hover:border-[#d9778b]'}">
-                    ${d.name}
+            grid.innerHTML = selangorDistricts.map((d, idx) => `
+                <button type="button" onclick="selectDistrict(${idx})" id="dist-btn-${idx}" class="dist-btn py-2 px-2 border rounded-sm font-bold truncate transition ${idx === 0 ? 'border-2 border-[#d9778b] bg-[#d9778b] text-white' : 'border-gray-300 dark:border-neutral-700 hover:border-[#3b6e8c]'}">
+                    ${d.name.replace(' District', '')}
                 </button>
             `).join('');
+            selectDistrict(0);
         }
 
         function selectDistrict(idx) {
             const d = selangorDistricts[idx];
             if (!d) return;
-            document.getElementById('distName').textContent = `${d.name} District`;
-            document.getElementById('distTierBadge').textContent = d.tier;
+            document.getElementById('distName').textContent = d.name;
+            document.getElementById('distTierBadge').textContent = d.badge;
             document.getElementById('distTfr').textContent = d.tfr;
             document.getElementById('distTaska').textContent = d.taska;
             document.getElementById('distHome').textContent = d.home;
@@ -1417,55 +1596,45 @@
 
             document.querySelectorAll('.dist-btn').forEach((btn, i) => {
                 if (i === idx) {
-                    btn.className = 'dist-btn py-2 px-2 border-2 border-[#3b6e8c] bg-[#3b6e8c] text-white rounded-sm font-bold text-center transition';
+                    btn.className = 'dist-btn py-2 px-2 border-2 border-[#d9778b] bg-[#d9778b] text-white rounded-sm font-bold truncate transition';
                 } else {
-                    btn.className = 'dist-btn py-2 px-2 border border-gray-300 dark:border-neutral-700 hover:border-[#d9778b] rounded-sm font-bold text-center transition';
+                    btn.className = 'dist-btn py-2 px-2 border border-gray-300 dark:border-neutral-700 hover:border-[#3b6e8c] rounded-sm font-bold truncate transition';
                 }
             });
         }
 
         // =============================================================
-        // 7. FIELD BRIEF MODAL HANDLERS
+        // 7. FIELD BRIEF MODAL HANDLERS (HEALTH, ECONOMY, EXPERIENCE)
         // =============================================================
         const fieldBriefs = {
             brief1: {
-                category: 'FIELD BRIEF 01 • SURVEY',
-                title: 'Shah Alam & Petaling Survey: Young Couples Speak',
-                meta: 'By The Student Wire Research Team • Est. 2026',
-                image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85',
+                category: 'FIELD BRIEF 01 • HEALTH (OBGYN)',
+                title: 'OBGYN Insights: Delayed First Pregnancies in Selangor',
+                meta: 'By The Student Wire Health Desk • Est. 2026',
+                image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=85',
                 paragraphs: [
-                    'In a structured survey of 210 married and engaged Selangor residents aged 24 to 34, 68% named housing loan commitments and monthly infant care fees as their top barrier to having children.',
-                    'Respondents emphasized that the decision is rarely about not wanting children—rather, young couples want to ensure financial stability and adequate living space before expanding their households.'
+                    'In our clinical interview with an Obstetrics & Gynaecology (OBGYN) specialist in Selangor, doctors noted a steady rise in couples delaying their first pregnancy until their early-to-mid thirties.',
+                    'Clinicians highlight that while medical advancements support older mothers, later first pregnancies naturally shorten the reproductive window for having additional children.'
                 ]
             },
             brief2: {
-                category: 'FIELD BRIEF 02 • CHILDCARE AUDIT',
-                title: 'The RM1,400/Month Infant Care Reality',
+                category: 'FIELD BRIEF 02 • ECONOMY (LECTURERS)',
+                title: 'Economics Lecturers on Housing & Childcare Costs',
                 meta: 'By The Student Wire Economics Desk • Est. 2026',
-                image: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=85',
+                image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85',
                 paragraphs: [
-                    'Across 35 licensed taska centers surveyed in Subang Jaya, Damansara, and Shah Alam, full-day infant care averaged RM1,400 per month—nearly triple the cost of rural community nurseries.',
-                    'Parents with two young children reported spending between RM2,400 and RM2,800 monthly on childcare alone before formula, diapers, or medical checkups.'
+                    'University economics lecturers interviewed for this investigation pointed to the widening gap between starting salaries in Selangor and the cost of family-sized homes and licensed infant care.',
+                    'With starter apartments averaging RM520,000 and registered taska fees near RM1,400 monthly, young couples face a sharp financial trade-off when planning family size.'
                 ]
             },
             brief3: {
-                category: 'FIELD BRIEF 03 • EXPERT INTERVIEW',
-                title: 'Dr. Noraini Hashim: Demographic Shift Ahead',
-                meta: 'Interview by The Student Wire • Est. 2026',
-                image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85',
+                category: 'FIELD BRIEF 03 • EXPERIENCE (CHILD-FREE COUPLE)',
+                title: 'Child-Free by Choice: Inside a Married Couple’s Decision',
+                meta: 'By The Student Wire Features Desk • Est. 2026',
+                image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85',
                 paragraphs: [
-                    'Demographic researcher Dr. Noraini Hashim notes that Selangor\'s low fertility rate is a classic hallmark of rapid urban transition—where education and workforce participation rise faster than family support infrastructure.',
-                    'She warns that if fertility stays near 1.5 through the 2030s, Selangor will face tighter local labor supply and rising eldercare ratios by 2040.'
-                ]
-            },
-            brief4: {
-                category: 'FIELD BRIEF 04 • HISTORICAL DATA',
-                title: 'Two Decades of Selangor Birth Data (2005–2026)',
-                meta: 'By The Student Wire Data Desk • Est. 2026',
-                image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85',
-                paragraphs: [
-                    'In 2005, Selangor recorded a Total Fertility Rate of 2.4 births per woman—comfortably above replacement level. By 2015, it had dipped to 1.9, and by 2026 estimates place it at 1.5.',
-                    'Every single one of Selangor\'s nine districts now records a fertility rate below the 2.1 replacement benchmark.'
+                    'A married couple in Selangor shared how their decision to remain child-free grew out of candid conversations about career demands, mental well-being, and caring for their aging parents.',
+                    'Their story reflects a broader cultural shift in urban Selangor, where young couples increasingly view parenthood as a deliberate personal choice rather than an automatic expectation.'
                 ]
             }
         };
