@@ -330,8 +330,11 @@
         <section id="tab-panel-report" class="tab-panel hidden pb-12">
             <div class="editorial-double-rule mb-4"></div>
             <div class="max-w-3xl mx-auto text-center mb-7 p-4 sm:p-5 rounded-sm bg-gradient-to-r from-[#1e3a5f]/[0.06] via-[#3b6e8c]/[0.07] to-[#1e3a5f]/[0.06] border border-[#3b6e8c]/30">
+                <span class="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#1e3a5f] dark:text-[#7ea8c4]">
+                    THE COMPLETE INVESTIGATIVE REPORT &bull; EST. 2026
+                </span>
                 <h2 class="font-serif font-extrabold text-2xl sm:text-4xl leading-tight mt-1.5 mb-2">
-                    Empty Cradles in Malaysia’s Economic Engine: Why Selangor’s Birth Rate Keeps Falling
+                    Health, Economics &amp; Choice: Inside Selangor’s Declining Birth Rate
                 </h2>
                 <p class="font-serif italic text-sm sm:text-base text-[#3b6e8c] dark:text-[#7ea8c4]">
                     Drawing on interviews with an OBGYN specialist, economics lecturers, and a married couple choosing to be child-free.
@@ -391,15 +394,6 @@
                             <button type="button" onclick="inspectEvidence('age', this)" class="data-pill">29.4 years old [DATA]</button>.
                             Delaying first childbirth into the early-to-mid thirties narrows the biological window for larger families and increases reliance on fertility consultations and high-risk pregnancy care.
                         </p>
-                        <div class="mt-4 p-3.5 rounded-sm bg-[#3b6e8c]/[0.08] border border-[#3b6e8c]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-sans text-xs">
-                            <div>
-                                <span class="text-[9.5px] font-bold uppercase tracking-wider text-[#3b6e8c] dark:text-[#7ea8c4] block">RELATED VIDEO EPISODE</span>
-                                <span class="font-bold text-[#141414] dark:text-white">Episode 1: Understanding the Declining Birth Rate</span>
-                            </div>
-                            <button type="button" onclick="openEpisodeDirect(0)" class="w-full sm:w-auto text-center shrink-0 bg-[#1e3a5f] text-white px-4 py-2.5 font-bold uppercase tracking-wider rounded-sm hover:bg-[#3b6e8c] transition cursor-pointer">
-                                Watch Episode 1 »
-                            </button>
-                        </div>
                     </div>
 
                     <!-- Section III: Economy (Economics Lecturers) -->
@@ -415,15 +409,6 @@
                             <button type="button" onclick="inspectEvidence('childcare', this)" class="data-pill">strain young dual-income budgets [DATA]</button>.
                             When entry-level wages lag behind urban housing and early-childhood expenses, couples face a steep "second-child penalty."
                         </p>
-                        <div class="mt-4 p-3.5 rounded-sm bg-[#3b6e8c]/[0.08] border border-[#3b6e8c]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-sans text-xs">
-                            <div>
-                                <span class="text-[9.5px] font-bold uppercase tracking-wider text-[#3b6e8c] dark:text-[#7ea8c4] block">RELATED VIDEO EPISODE</span>
-                                <span class="font-bold text-[#141414] dark:text-white">Episode 2: Uncovering the Reasons Behind the Decline</span>
-                            </div>
-                            <button type="button" onclick="openEpisodeDirect(1)" class="w-full sm:w-auto text-center shrink-0 bg-[#3b6e8c] text-white px-4 py-2.5 font-bold uppercase tracking-wider rounded-sm hover:bg-[#1e3a5f] transition cursor-pointer">
-                                Watch Episode 2 »
-                            </button>
-                        </div>
                     </div>
 
                     <!-- Section IV: Experience (Child-Free Married Couple) -->
@@ -459,15 +444,6 @@
                                 <audio id="quoteAudioElement" preload="metadata"></audio>
                             </div>
                         </blockquote>
-                        <div class="mt-4 p-3.5 rounded-sm bg-[#3b6e8c]/[0.08] border border-[#3b6e8c]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-sans text-xs">
-                            <div>
-                                <span class="text-[9.5px] font-bold uppercase tracking-wider text-[#3b6e8c] dark:text-[#7ea8c4] block">RELATED VIDEO EPISODE</span>
-                                <span class="font-bold text-[#141414] dark:text-white">Episode 2: Uncovering the Reasons Behind the Decline</span>
-                            </div>
-                            <button type="button" onclick="openEpisodeDirect(1)" class="w-full sm:w-auto text-center shrink-0 bg-[#1e3a5f] text-white px-4 py-2.5 font-bold uppercase tracking-wider rounded-sm hover:bg-[#3b6e8c] transition cursor-pointer">
-                                Watch Episode 2 »
-                            </button>
-                        </div>
                     </div>
 
                     <!-- Section V -->
@@ -551,14 +527,8 @@
                             Episode 1: Understanding the Declining Birth Rate
                         </h3>
                         <p id="episodeSynopsis" class="font-serif text-sm text-gray-700 dark:text-gray-300 mt-3 leading-relaxed">
-                            An introduction to Selangor’s demographic shift from 2020 to 2025, featuring clinical insights from an OBGYN specialist on delayed first pregnancies and the replacement deficit.
+                            Examining the declining birth rate in Selangor, highlighting the current trend and changes in the number of births over the years.
                         </p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-gray-200 dark:border-neutral-800 space-y-2.5 font-sans text-xs">
-                        <div class="flex justify-between"><span class="text-gray-500">Featured Voices:</span><span id="episodeCrew" class="font-semibold text-[#1e3a5f] dark:text-[#7ea8c4]">OBGYN Specialist &amp; DOSM Data</span></div>
-                        <button type="button" id="episodeReportLinkBtn" onclick="jumpToReportSection('rep-sec-2')" class="mt-2 w-full border border-[#3b6e8c] text-[#1e3a5f] dark:text-[#7ea8c4] py-2.5 font-bold uppercase tracking-wider rounded-sm hover:bg-[#3b6e8c] hover:text-white transition cursor-pointer">
-                            Read Matching Report Section »
-                        </button>
                     </div>
                 </div>
             </div>
@@ -572,7 +542,7 @@
                         <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#1e3a5f] dark:text-[#7ea8c4]">EPISODE 1</span>
                         <h4 class="font-serif font-bold text-lg mt-1">Understanding the Declining Birth Rate</h4>
                         <p class="font-serif text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">
-                            Clinical perspectives from an OBGYN specialist and demographic trends showing how and why Selangor’s birth rate continues to fall.
+                            Examining the declining birth rate in Selangor, highlighting the current trend and changes in the number of births over the years.
                         </p>
                     </div>
                 </button>
@@ -584,7 +554,7 @@
                         <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-[#3b6e8c] dark:text-[#7ea8c4]">EPISODE 2</span>
                         <h4 class="font-serif font-bold text-lg mt-1">Uncovering the Reasons Behind the Decline</h4>
                         <p class="font-serif text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">
-                            Economics lecturers unpack housing and childcare pressures, paired with a candid conversation from a Selangor married couple choosing to be child-free.
+                            Exploring the various factors contributing to Selangor's declining birth rate, including rising mortality rates, changing lifestyles, financial pressures, delayed marriages, fertility issues, and other factors that influence population growth.
                         </p>
                     </div>
                 </button>
@@ -987,8 +957,8 @@
         // =============================================================
         const searchIndex = [
             { title: 'News Package: The Declining Birth Rate in Selangor', desc: 'Main broadcast news package summarizing our investigation.', action: () => switchTab('intro') },
-            { title: 'Episode 1: Understanding the Declining Birth Rate', desc: 'Clinical insights from an OBGYN specialist and demographic trends.', action: () => openEpisodeDirect(0) },
-            { title: 'Episode 2: Uncovering the Reasons Behind the Decline', desc: 'Economics lecturers on housing/childcare costs and a child-free couple.', action: () => openEpisodeDirect(1) },
+            { title: 'Episode 1: Understanding the Declining Birth Rate', desc: 'Examining the declining birth rate in Selangor, highlighting the current trend and changes in the number of births over the years.', action: () => openEpisodeDirect(0) },
+            { title: 'Episode 2: Uncovering the Reasons Behind the Decline', desc: 'Exploring rising mortality rates, changing lifestyles, financial pressures, delayed marriages, fertility issues, and other factors.', action: () => openEpisodeDirect(1) },
             { title: 'Written Report: Health, Economics & Choice', desc: 'Unified investigative report with interactive [DATA] citations.', action: () => switchTab('report') },
             { title: 'Interactive Data Lab: Flourish Chart & Simulators', desc: 'Family budget stress-test and 9-district Selangor explorer.', action: () => switchTab('interactive') },
             { title: 'About the Team: 5 Student Journalists', desc: 'Meet the editorial, video, design, and research crew.', action: () => switchTab('team') }
@@ -1174,18 +1144,14 @@
                 badge: 'EPISODE 1 • OVERVIEW',
                 location: 'EPISODE 1 • CONTEXT & DEMOGRAPHICS',
                 title: 'Episode 1: Understanding the Declining Birth Rate',
-                synopsis: 'An introduction to Selangor’s demographic shift from 2020 to 2025, featuring clinical insights from an OBGYN specialist on delayed first pregnancies and the replacement deficit.',
-                crew: 'OBGYN Specialist & DOSM Data',
-                reportSectionId: 'rep-sec-2',
+                synopsis: 'Examining the declining birth rate in Selangor, highlighting the current trend and changes in the number of births over the years.',
                 poster: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1100&q=85'
             },
             {
                 badge: 'EPISODE 2 • DRIVERS & CHOICE',
                 location: 'EPISODE 2 • ECONOMY & LIVED EXPERIENCE',
                 title: 'Episode 2: Uncovering the Reasons Behind the Decline',
-                synopsis: 'Economics lecturers unpack housing and childcare pressures, paired with a candid conversation from a Selangor married couple choosing to be child-free.',
-                crew: 'Economics Lecturers & Child-Free Couple',
-                reportSectionId: 'rep-sec-3',
+                synopsis: 'Exploring the various factors contributing to Selangor\'s declining birth rate, including rising mortality rates, changing lifestyles, financial pressures, delayed marriages, fertility issues, and other factors that influence population growth.',
                 poster: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1100&q=85'
             }
         ];
@@ -1199,15 +1165,9 @@
             document.getElementById('episodeLocation').textContent = ep.location;
             document.getElementById('episodeTitle').textContent = ep.title;
             document.getElementById('episodeSynopsis').textContent = ep.synopsis;
-            document.getElementById('episodeCrew').textContent = ep.crew;
             document.getElementById('episodePoster').src = ep.poster;
             document.getElementById('episodeProgressBar').style.width = '0%';
             document.getElementById('playerStatusText').textContent = 'Tap to Screen Episode';
-
-            const repBtn = document.getElementById('episodeReportLinkBtn');
-            if (repBtn) {
-                repBtn.setAttribute('onclick', `jumpToReportSection('${ep.reportSectionId}')`);
-            }
 
             document.querySelectorAll('.ep-card').forEach((card, i) => {
                 if (i === index) {
